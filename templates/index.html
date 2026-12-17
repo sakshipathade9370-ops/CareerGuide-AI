@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Information | AI Career Guidance</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#f3f4fb;
+ color:#292747;
+ padding:20px;
+}
+
+.container{max-width:850px;margin:auto}
+
+.header{
+ background:linear-gradient(120deg,#302477,#7958dc);
+ color:white;
+ padding:28px;
+ border-radius:15px;
+ margin-bottom:20px;
+}
+
+.header h1{font-size:25px;margin-bottom:10px}
+.header p{font-size:13px;color:#e5ddff}
+
+.form-card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ margin-bottom:20px;
+ box-shadow:0 3px 15px #ddd5;
+}
+
+h2{color:#4935a0;font-size:19px;margin-bottom:18px}
+.section{margin-bottom:25px}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:7px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:14px;
+ background:white;
+}
+
+input:focus,select:focus{
+ outline:1px solid #7355d9;
+ border-color:#7355d9;
+}
+
+.full{grid-column:1/-1}
+
+button{
+ background:#583bb7;
+ color:white;
+ border:0;
+ padding:14px;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ width:100%;
+ margin-top:10px;
+}
+
+button:hover{background:#39258d}
+
+.result{
+ display:none;
+ background:#effced;
+ padding:18px;
+ border-radius:10px;
+ margin-top:20px;
+ line-height:1.8;
+}
+
+.note{font-size:12px;color:#777;margin-top:8px}
+
+@media(max-width:600px){
+ body{padding:10px}
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .form-card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<h1>🎓 Student Information</h1>
+<p>AI Career Guidance – Student Registration</p>
+<p>Enter your details to discover the right education pathway.</p>
+</div>
+
+<form id="studentForm">
+
+<!-- 1. Personal Information -->
+
+<div class="form-card">
+<div class="section">
+<h2>👤 1. Personal Information</h2>
+<div class="grid">
+
+<div>
+<label>Full Name *</label>
+<input id="name" type="text" placeholder="Enter full name" required>
+</div>
+
+<div>
+<label>Date of Birth</label>
+<input id="dob" type="date">
+</div>
+
+<div>
+<label>Gender</label>
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+
+<div>
+<label>Email Address *</label>
+<input id="email" type="email" placeholder="Enter email" required>
+</div>
+
+<div>
+<label>Mobile Number *</label>
+<input id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number" required>
+</div>
+
+<div>
+<label>Parent / Guardian Name</label>
+<input id="parent" type="text" placeholder="Enter parent name">
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- 2. Educational Information -->
+
+<div class="form-card">
+<div class="section">
+<h2>📚 2. Educational Information</h2>
+<div class="grid">
+
+<div>
+<label>10th Board</label>
+<select id="board10">
+<option value="">Select Board</option>
+<option>SSC</option>
+<option>CBSE</option>
+<option>ICSE</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>10th Marks (%)</label>
+<input id="marks10" type="number" min="0" max="100" step="0.01" placeholder="Example: 85">
+</div>
+
+<div>
+<label>12th Board</label>
+<select id="board12">
+<option value="">Select Board</option>
+<option>Maharashtra State Board</option>
+<option>CBSE</option>
+<option>ISC</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>12th Marks (%) *</label>
+<input id="marks12" type="number" min="0" max="100" step="0.01" placeholder="Example: 78" required>
+</div>
+
+<div>
+<label>Passing Year</label>
+<select id="year">
+<option value="">Select Year</option>
+<option>2024</option>
+<option>2025</option>
+<option>2026</option>
+<option>2027</option>
+<option>2028</option>
+</select>
+</div>
+
+<div>
+<label>12th Stream *</label>
+<select id="stream" required>
+<option value="">Select Stream</option>
+<option>Science PCM</option>
+<option>Science PCB</option>
+<option>Science PCMB</option>
+<option>Commerce</option>
+<option>Arts / Humanities</option>
+<option>Vocational</option>
+</select>
+</div>
+
+<div class="full">
+<label>Subjects Studied</label>
+<input id="subjects" type="text" placeholder="Example: Physics, Chemistry, Mathematics, English">
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- 3. Location Information -->
+
+<div class="form-card">
+<div class="section">
+<h2>📍 3. Location Information</h2>
+<div class="grid">
+
+<div>
+<label>State *</label>
+<select id="state" required>
+<option value="">Select State</option>
+<option>Maharashtra</option>
+<option>Gujarat</option>
+<option>Karnataka</option>
+<option>Goa</option>
+<option>Madhya Pradesh</option>
+<option>Rajasthan</option>
+<option>Delhi</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>District</label>
+<input id="district" type="text" placeholder="Enter district">
+</div>
+
+<div class="full">
+<label>City / Village</label>
+<input id="city" type="text" placeholder="Enter city or village">
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- 4. Category Information -->
+
+<div class="form-card">
+<div class="section">
+<h2>🏷️ 4. Category Information</h2>
+<div class="grid">
+
+<div>
+<label>Category *</label>
+<select id="category" required>
+<option value="">Select Category</option>
+<option>Open</option>
+<option>OBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>VJNT</option>
+<option>SBC</option>
+<option>EWS</option>
+<option>SEBC</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Annual Family Income (₹) *</label>
+<input id="income" type="number" min="0" placeholder="Example: 200000" required>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- 5. Career Interests -->
+
+<div class="form-card">
+<div class="section">
+<h2>🎯 5. Career Interests</h2>
+<div class="grid">
+
+<div>
+<label>Interested Career Field *</label>
+<select id="interest" required>
+<option value="">Select Career Field</option>
+
+<optgroup label="💻 IT & Technology">
+<option>Computer Science</option>
+<option>Information Technology</option>
+<option>Data Science</option>
+<option>Artificial Intelligence</option>
+<option>Machine Learning</option>
+<option>Cyber Security</option>
+<option>Cloud Computing</option>
+<option>Software Development</option>
+<option>Web Development</option>
+<option>App Development</option>
+<option>Robotics</option>
+<option>Internet of Things</option>
+<option>Blockchain Technology</option>
+<option>Game Development</option>
+<option>UI/UX Design</option>
+<option>Data Analytics</option>
+<option>Database Administration</option>
+<option>Software Testing</option>
+<option>DevOps</option>
+</optgroup>
+
+<optgroup label="🏥 Medical & Healthcare">
+<option>MBBS</option>
+<option>Dental Science</option>
+<option>Ayurveda</option>
+<option>Homeopathy</option>
+<option>Nursing</option>
+<option>Pharmacy</option>
+<option>Physiotherapy</option>
+<option>Veterinary Science</option>
+<option>Medical Laboratory Technology</option>
+<option>Radiology</option>
+<option>Nutrition & Dietetics</option>
+<option>Public Health</option>
+<option>Psychology</option>
+<option>Biotechnology</option>
+<option>Microbiology</option>
+<option>Forensic Science</option>
+</optgroup>
+
+<optgroup label="⚙️ Engineering">
+<option>Computer Engineering</option>
+<option>Information Technology Engineering</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Electrical Engineering</option>
+<option>Electronics Engineering</option>
+<option>Electronics & Telecommunication</option>
+<option>Artificial Intelligence Engineering</option>
+<option>Automobile Engineering</option>
+<option>Chemical Engineering</option>
+<option>Aerospace Engineering</option>
+<option>Biomedical Engineering</option>
+<option>Mechatronics Engineering</option>
+<option>Environmental Engineering</option>
+</optgroup>
+
+<optgroup label="💰 Commerce & Finance">
+<option>Commerce</option>
+<option>Business Administration</option>
+<option>Accounting</option>
+<option>Chartered Accountancy (CA)</option>
+<option>Company Secretary (CS)</option>
+<option>Cost and Management Accounting (CMA)</option>
+<option>Banking</option>
+<option>Finance</option>
+<option>Investment Banking</option>
+<option>Insurance</option>
+<option>Economics</option>
+<option>Taxation</option>
+<option>Stock Market</option>
+<option>Human Resource Management</option>
+<option>Marketing Management</option>
+<option>Business Analytics</option>
+<option>Entrepreneurship</option>
+</optgroup>
+
+<optgroup label="🎨 Arts, Humanities & Design">
+<option>Arts & Humanities</option>
+<option>History</option>
+<option>Political Science</option>
+<option>Geography</option>
+<option>Philosophy</option>
+<option>English Literature</option>
+<option>Psychology</option>
+<option>Sociology</option>
+<option>Journalism</option>
+<option>Mass Communication</option>
+<option>Fashion Design</option>
+<option>Interior Design</option>
+<option>Graphic Design</option>
+<option>Animation</option>
+<option>Photography</option>
+<option>Fine Arts</option>
+<option>Architecture</option>
+<option>Content Writing</option>
+<option>Foreign Languages</option>
+</optgroup>
+
+<optgroup label="🌾 Agriculture & Environment">
+<option>Agriculture</option>
+<option>Horticulture</option>
+<option>Forestry</option>
+<option>Food Technology</option>
+<option>Dairy Technology</option>
+<option>Fisheries Science</option>
+<option>Environmental Science</option>
+<option>Wildlife Science</option>
+<option>Plant Science</option>
+<option>Animal Husbandry</option>
+</optgroup>
+
+<optgroup label="⚖️ Government & Law">
+<option>UPSC</option>
+<option>MPSC</option>
+<option>State Government Jobs</option>
+<option>Banking Government Jobs</option>
+<option>SSC</option>
+<option>Railway Jobs</option>
+<option>Defence Services</option>
+<option>NDA</option>
+<option>CDS</option>
+<option>Police Services</option>
+<option>Judiciary</option>
+<option>Law</option>
+<option>Legal Studies</option>
+</optgroup>
+
+<optgroup label="✈️ Other Professional Fields">
+<option>Hotel Management</option>
+<option>Tourism Management</option>
+<option>Aviation</option>
+<option>Pilot Training</option>
+<option>Event Management</option>
+<option>Sports Management</option>
+<option>Physical Education</option>
+<option>Teaching & Education</option>
+<option>Library Science</option>
+<option>Social Work</option>
+<option>Logistics & Supply Chain</option>
+<option>Digital Marketing</option>
+<option>Retail Management</option>
+<option>International Relations</option>
+<option>Translation & Interpretation</option>
+<option>Other</option>
+</optgroup>
+
+</select>
+</div>
+
+<div>
+<label>Preferred Course</label>
+<input id="course" type="text" placeholder="Example: BCA, BTech, MBBS">
+</div>
+
+<div>
+<label>Preferred Study Location</label>
+<select id="location">
+<option>Anywhere in India</option>
+<option>Maharashtra</option>
+<option>Pune</option>
+<option>Mumbai</option>
+<option>Chhatrapati Sambhajinagar</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Study Mode</label>
+<select id="mode">
+<option>Regular / Offline</option>
+<option>Online</option>
+<option>Distance Education</option>
+<option>Any</option>
+</select>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Submit Information -->
+
+<div class="form-card">
+<h2>✅ Submit Information</h2>
+<p class="note">Your details will be saved in this browser for the next project modules.</p>
+
+<button type="submit">Save Student Information</button>
+
+<div class="result" id="result"></div>
+</div>
+
+</form>
+</div>
+
+<script>
+
+document.getElementById("studentForm").addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const ids=[
+ "name","dob","gender","email","mobile","parent",
+ "board10","marks10","board12","marks12","year",
+ "stream","subjects","state","district","city",
+ "category","income","interest","course","location","mode"
+ ];
+
+ let student={};
+
+ ids.forEach(id=>{
+ student[id]=document.getElementById(id).value;
+ });
+
+ localStorage.setItem("careerStudent",JSON.stringify(student));
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ result.innerHTML=
+ "<h3>Information Saved Successfully! 🎉</h3>"+
+ "<b>Student:</b> "+safe(student.name)+"<br>"+
+ "<b>12th Marks:</b> "+safe(student.marks12)+"%<br>"+
+ "<b>Stream:</b> "+safe(student.stream)+"<br>"+
+ "<b>Category:</b> "+safe(student.category)+"<br>"+
+ "<b>Career Interest:</b> "+safe(student.interest)+"<br><br>"+
+ "Your information is ready for the next module.";
+
+ // Correct Flask dashboard route
+ setTimeout(function(){
+    window.location.href = "/dashboard";
+ }, 2000);
+
+});
+
+function safe(value){
+ const el=document.createElement("span");
+ el.textContent=value||"Not provided";
+ return el.innerHTML;
+}
+
+</script>
+
+</body>
+</html>

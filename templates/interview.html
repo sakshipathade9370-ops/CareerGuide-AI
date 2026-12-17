@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Interview Preparation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4ff;
+    color: #252747;
+}
+
+header {
+    background: linear-gradient(135deg,#3524a5,#8055e8);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 18px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 8px;
+}
+
+select, input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.question-card {
+    background: #ffffff;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border-left: 5px solid #6242d9;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.question-card h3 {
+    margin-top: 0;
+    color: #3524a5;
+}
+
+.level {
+    display: inline-block;
+    background: #eee9ff;
+    color: #5033b5;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.answer {
+    display: none;
+    background: #f0edff;
+    padding: 13px;
+    border-radius: 8px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+button {
+    background: #6242d9;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #4326a8;
+}
+
+#count {
+    color: #6242d9;
+    font-weight: bold;
+}
+
+.no-result {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Interview Preparation</h1>
+    <p>Prepare for Your Dream Career</p>
+    <p>Practice Company Interview Questions with Answers</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>Select Your Career Field</h2>
+
+    <label>Career Field</label>
+    <select id="careerField">
+        <option value="">Select Career Field</option>
+    </select>
+
+    <label>Search Interview Question</label>
+    <input type="text" id="searchQuestion"
+    placeholder="Search questions...">
+
+    <label>Question Level</label>
+    <select id="levelFilter">
+        <option value="All">All Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+        <option value="HR">HR Interview</option>
+    </select>
+<button type="button" id="generateBtn">Generate Random Questions</button>
+<button type="button" id="moreBtn">Generate More Questions</button>
+    <p id="count">Total Questions: 0</p>
+</div>
+
+<div class="card">
+    <h2>Interview Questions and Answers</h2>
+    <div id="questionResults">
+        <div class="no-result">
+            Select a Career Field to view interview questions.
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Interview Preparation Tips</h2>
+    <ul>
+        <li>Understand basic concepts of your career field.</li>
+        <li>Prepare practical and technical questions.</li>
+        <li>Practice answering in simple English.</li>
+        <li>Give real-life examples wherever possible.</li>
+        <li>Be confident during your interview.</li>
+    </ul>
+</div>
+
+</div>
+
+<footer>
+    CareerGuide AI | Interview Preparation
+</footer>
+
+<script>
+
+const interviewData = {
+    "Data Science": [
+{q:"What is Data Science?",a:"Data Science is the process of collecting, analyzing and interpreting data.",level:"Beginner"},
+{q:"What is Python?",a:"Python is a programming language used for data analysis and machine learning.",level:"Beginner"},
+{q:"What is Machine Learning?",a:"Machine Learning allows computers to learn from data and make predictions.",level:"Beginner"},
+{q:"What is supervised learning?",a:"Supervised learning trains a model using labelled data.",level:"Beginner"},
+{q:"What is unsupervised learning?",a:"Unsupervised learning finds patterns in unlabelled data.",level:"Beginner"},
+{q:"What is data preprocessing?",a:"It is the process of cleaning and preparing data before analysis.",level:"Intermediate"},
+{q:"What is overfitting?",a:"Overfitting occurs when a model learns training data too closely and performs poorly on new data.",level:"Intermediate"},
+{q:"What is a confusion matrix?",a:"It is a table used to evaluate classification model performance.",level:"Intermediate"},
+{q:"What is feature selection?",a:"It is the process of selecting important features from a dataset.",level:"Advanced"},
+{q:"Why should we hire you?",a:"I am a quick learner, interested in data analysis and ready to improve my technical skills.",level:"HR"}
+],
+
+"Data Analytics": [
+{q:"What is Data Analytics?",a:"Data Analytics is the process of examining data to find useful information and support decisions.",level:"Beginner"},
+{q:"What are the types of Data Analytics?",a:"The four main types are descriptive, diagnostic, predictive and prescriptive analytics.",level:"Beginner"},
+{q:"What is data visualization?",a:"Data visualization means presenting data using charts, graphs and dashboards.",level:"Beginner"},
+{q:"What is a KPI?",a:"KPI stands for Key Performance Indicator. It measures progress towards a business goal.",level:"Beginner"},
+{q:"What is Excel used for?",a:"Excel is used for data entry, calculations, analysis and reporting.",level:"Beginner"},
+{q:"What is a Pivot Table?",a:"A Pivot Table summarizes and analyses large amounts of data.",level:"Intermediate"},
+{q:"What is data preprocessing?",a:"Data preprocessing prepares raw data for analysis by cleaning and transforming it.",level:"Intermediate"},
+{q:"How do you handle missing values?",a:"I identify missing values and handle them using deletion or suitable imputation methods.",level:"Intermediate"},
+{q:"What is correlation?",a:"Correlation measures the relationship between two variables.",level:"Advanced"},
+{q:"Explain your data analytics project.",a:"I explain the project objective, dataset, cleaning process, tools used, analysis and final findings.",level:"HR"}
+],
+
+"Python Developer": [
+{q:"What is Python?",a:"Python is a high-level, interpreted and general-purpose programming language.",level:"Beginner"},
+{q:"What are Python data types?",a:"Common Python data types include int, float, string, boolean, list, tuple, set and dictionary.",level:"Beginner"},
+{q:"What is a list?",a:"A list is an ordered and mutable collection of elements.",level:"Beginner"},
+{q:"What is a tuple?",a:"A tuple is an ordered collection that cannot be changed after creation.",level:"Beginner"},
+{q:"What is a dictionary?",a:"A dictionary stores data in key-value pairs.",level:"Beginner"},
+{q:"What is a function?",a:"A function is a reusable block of code that performs a specific task.",level:"Beginner"},
+{q:"What is OOP?",a:"Object-Oriented Programming is a programming approach based on classes and objects.",level:"Intermediate"},
+{q:"What is inheritance?",a:"Inheritance allows one class to acquire properties and methods from another class.",level:"Intermediate"},
+{q:"What is exception handling?",a:"Exception handling manages runtime errors using try, except and finally blocks.",level:"Intermediate"},
+{q:"What is a lambda function?",a:"A lambda function is a small anonymous function defined using the lambda keyword.",level:"Advanced"},
+{q:"Why should we hire you as a Python Developer?",a:"I have basic Python knowledge, problem-solving skills and a strong interest in learning and developing software.",level:"HR"}
+],
+
+"AI / Machine Learning": [
+{q:"What is Artificial Intelligence?",a:"Artificial Intelligence is the ability of machines to perform tasks that normally require human intelligence.",level:"Beginner"},
+{q:"What is Machine Learning?",a:"Machine Learning enables computers to learn patterns from data.",level:"Beginner"},
+{q:"What is Deep Learning?",a:"Deep Learning is a branch of Machine Learning that uses multi-layer neural networks.",level:"Beginner"},
+{q:"What is NLP?",a:"NLP stands for Natural Language Processing. It helps computers understand human language.",level:"Beginner"},
+{q:"What is supervised learning?",a:"Supervised learning trains a model using labelled data.",level:"Intermediate"},
+{q:"What is unsupervised learning?",a:"Unsupervised learning finds patterns in data without labelled outputs.",level:"Intermediate"},
+{q:"What is regression?",a:"Regression is used to predict continuous numerical values.",level:"Intermediate"},
+{q:"What is classification?",a:"Classification predicts categories or class labels.",level:"Intermediate"},
+{q:"What is a neural network?",a:"A neural network is a model inspired by the structure of the human brain.",level:"Advanced"},
+{q:"What is model evaluation?",a:"Model evaluation measures how well a trained model performs on unseen data.",level:"Advanced"}
+],
+
+"SQL Developer": [
+{q:"What is SQL?",a:"SQL stands for Structured Query Language. It is used to manage relational databases.",level:"Beginner"},
+{q:"What is a primary key?",a:"A primary key uniquely identifies each record in a table.",level:"Beginner"},
+{q:"What is a foreign key?",a:"A foreign key connects two tables using a related column.",level:"Beginner"},
+{q:"What is a JOIN?",a:"JOIN combines records from two or more tables using related columns.",level:"Beginner"},
+{q:"What is GROUP BY?",a:"GROUP BY groups rows with the same values for aggregate calculations.",level:"Intermediate"},
+{q:"What is the difference between WHERE and HAVING?",a:"WHERE filters rows before grouping, while HAVING filters groups after grouping.",level:"Intermediate"},
+{q:"What is normalization?",a:"Normalization organizes database tables to reduce data redundancy.",level:"Intermediate"},
+{q:"What is a subquery?",a:"A subquery is a query written inside another SQL query.",level:"Advanced"},
+{q:"What is an index?",a:"An index helps a database find records more efficiently.",level:"Advanced"},
+{q:"What is the difference between DELETE and TRUNCATE?",a:"DELETE removes selected rows and supports a WHERE condition. TRUNCATE removes all rows from a table.",level:"Advanced"}
+],
+
+"Power BI Developer": [
+{q:"What is Power BI?",a:"Power BI is a Microsoft business intelligence tool used to analyse data and create reports.",level:"Beginner"},
+{q:"What is a dashboard?",a:"A dashboard displays important information and key performance indicators visually.",level:"Beginner"},
+{q:"What is DAX?",a:"DAX stands for Data Analysis Expressions. It is used for calculations in Power BI.",level:"Intermediate"},
+{q:"What is Power Query?",a:"Power Query is used to connect, clean and transform data.",level:"Beginner"},
+{q:"What is a slicer?",a:"A slicer is a visual filter used to interactively filter report data.",level:"Beginner"},
+{q:"What is a calculated column?",a:"A calculated column creates a new column using a DAX formula for each row.",level:"Intermediate"},
+{q:"What is a measure?",a:"A measure is a dynamic calculation evaluated according to the filter context.",level:"Intermediate"},
+{q:"What is data modeling?",a:"Data modeling defines relationships between tables for effective data analysis.",level:"Advanced"},
+{q:"What is drill down?",a:"Drill down allows users to explore data at more detailed levels.",level:"Advanced"},
+{q:"Why do you want to work as a Power BI Developer?",a:"I enjoy analysing data and creating interactive dashboards that help businesses make decisions.",level:"HR"}
+],
+
+"Cyber Security": [
+{q:"What is Cyber Security?",a:"Cyber Security protects computers, networks and data from digital attacks.",level:"Beginner"},
+{q:"What is malware?",a:"Malware is malicious software designed to damage or access systems without permission.",level:"Beginner"},
+{q:"What is phishing?",a:"Phishing is a fraudulent attempt to steal sensitive information through fake messages or websites.",level:"Beginner"},
+{q:"What is a firewall?",a:"A firewall monitors and controls network traffic based on security rules.",level:"Beginner"},
+{q:"What is encryption?",a:"Encryption converts readable information into coded data to protect it.",level:"Intermediate"},
+{q:"What is authentication?",a:"Authentication verifies the identity of a user.",level:"Intermediate"},
+{q:"What is a vulnerability?",a:"A vulnerability is a weakness that can be exploited by an attacker.",level:"Intermediate"},
+{q:"What is ethical hacking?",a:"Ethical hacking is authorized security testing to identify system weaknesses.",level:"Advanced"},
+{q:"What is two-factor authentication?",a:"It uses two different verification methods to confirm a user's identity.",level:"Advanced"}
+],
+
+"Web Development": [
+{q:"What is HTML?",a:"HTML is used to create the structure of web pages.",level:"Beginner"},
+{q:"What is CSS?",a:"CSS is used to style and design web pages.",level:"Beginner"},
+{q:"What is JavaScript?",a:"JavaScript adds interactivity and dynamic behaviour to websites.",level:"Beginner"},
+{q:"What is responsive design?",a:"Responsive design makes websites adapt to different screen sizes.",level:"Intermediate"},
+{q:"What is the DOM?",a:"DOM stands for Document Object Model. It represents a web page as a tree of objects.",level:"Intermediate"},
+{q:"What is an API?",a:"An API allows different software applications to communicate with each other.",level:"Intermediate"},
+{q:"What is frontend development?",a:"Frontend development focuses on the user interface and user experience of a website.",level:"Beginner"},
+{q:"What is backend development?",a:"Backend development manages server-side logic, databases and application operations.",level:"Intermediate"},
+{q:"What is debugging?",a:"Debugging is the process of finding and fixing errors in code.",level:"Advanced"}
+],
+
+"Cloud Computing": [
+{q:"What is Cloud Computing?",a:"Cloud Computing provides computing services such as storage and servers over the internet.",level:"Beginner"},
+{q:"What are the cloud service models?",a:"The main models are IaaS, PaaS and SaaS.",level:"Beginner"},
+{q:"What is SaaS?",a:"Software as a Service provides software applications over the internet.",level:"Intermediate"},
+{q:"What is virtualization?",a:"Virtualization creates virtual versions of computing resources.",level:"Intermediate"},
+{q:"What is cloud storage?",a:"Cloud storage stores data on remote servers accessible through the internet.",level:"Beginner"}
+],
+
+"DevOps": [
+{q:"What is DevOps?",a:"DevOps combines development and operations to improve software delivery.",level:"Beginner"},
+{q:"What is CI/CD?",a:"CI/CD automates software integration, testing and delivery or deployment.",level:"Intermediate"},
+{q:"What is Docker?",a:"Docker is a platform used to build and run applications in containers.",level:"Beginner"},
+{q:"What is version control?",a:"Version control tracks changes in source code over time.",level:"Beginner"},
+{q:"What is Jenkins?",a:"Jenkins is an automation server commonly used for CI/CD pipelines.",level:"Intermediate"}
+],
+
+"Database Administration": [
+{q:"What is a database?",a:"A database is an organized collection of data.",level:"Beginner"},
+{q:"What is DBMS?",a:"DBMS stands for Database Management System. It manages data in databases.",level:"Beginner"},
+{q:"What is a relational database?",a:"A relational database stores data in related tables.",level:"Beginner"},
+{q:"What is a database backup?",a:"A database backup is a copy of data used for recovery.",level:"Intermediate"},
+{q:"What is database indexing?",a:"Indexing helps retrieve records faster from a database.",level:"Advanced"}
+],
+
+"Software Testing": [
+{q:"What is software testing?",a:"Software testing checks whether an application works as expected.",level:"Beginner"},
+{q:"What is manual testing?",a:"Manual testing is performed by a tester without automated test scripts.",level:"Beginner"},
+{q:"What is automation testing?",a:"Automation testing uses tools and scripts to execute test cases.",level:"Intermediate"},
+{q:"What is a test case?",a:"A test case contains steps, inputs and expected results for testing a feature.",level:"Beginner"},
+{q:"What is regression testing?",a:"Regression testing checks that recent changes have not broken existing features.",level:"Advanced"}
+],
+
+"UI UX Design": [
+{q:"What is UI design?",a:"UI design focuses on the visual elements and interface of a product.",level:"Beginner"},
+{q:"What is UX design?",a:"UX design focuses on the overall experience of users when using a product.",level:"Beginner"},
+{q:"What is wireframing?",a:"Wireframing creates a basic layout of a screen before detailed design.",level:"Intermediate"},
+{q:"What is prototyping?",a:"Prototyping creates an interactive model to test a design.",level:"Intermediate"},
+{q:"What is usability testing?",a:"Usability testing observes users to identify problems in a product's design.",level:"Advanced"}
+],
+
+"Game Development": [
+{q:"What is game development?",a:"Game development is the process of designing and creating video games.",level:"Beginner"},
+{q:"What is a game engine?",a:"A game engine provides tools to develop and run games.",level:"Beginner"},
+{q:"What is Unity?",a:"Unity is a game engine used to develop 2D and 3D games.",level:"Intermediate"},
+{q:"What is a game physics engine?",a:"A physics engine simulates movement, collisions and physical behaviour in games.",level:"Advanced"}
+],
+
+"Robotics": [
+{q:"What is Robotics?",a:"Robotics is the field of designing, building and operating robots.",level:"Beginner"},
+{q:"What is a sensor?",a:"A sensor detects physical conditions such as light, temperature or distance.",level:"Beginner"},
+{q:"What is an actuator?",a:"An actuator converts energy into physical movement.",level:"Intermediate"},
+{q:"What is automation?",a:"Automation uses technology to perform tasks with reduced human intervention.",level:"Intermediate"}
+],
+
+"Computer Networking": [
+{q:"What is Computer Networking?",a:"Computer Networking is the connection of computers to share data and resources.",level:"Beginner"},
+{q:"What is a Network?",a:"A network is a group of connected devices that communicate with each other.",level:"Beginner"},
+{q:"What is an IP Address?",a:"An IP Address is a unique logical address used to identify a device on a network.",level:"Beginner"},
+{q:"What is DNS?",a:"DNS stands for Domain Name System. It converts domain names into IP addresses.",level:"Beginner"},
+{q:"What is a Router?",a:"A router connects different networks and forwards data packets between them.",level:"Beginner"},
+{q:"What is the difference between LAN and WAN?",a:"LAN covers a small area, while WAN covers a large geographical area.",level:"Intermediate"},
+{q:"What is the OSI Model?",a:"The OSI Model is a seven-layer framework used to understand network communication.",level:"Intermediate"},
+{q:"What is TCP/IP?",a:"TCP/IP is a communication protocol suite used to connect devices over networks.",level:"Intermediate"},
+{q:"What is a Firewall?",a:"A firewall monitors and controls incoming and outgoing network traffic based on security rules.",level:"Advanced"},
+{q:"What is the difference between TCP and UDP?",a:"TCP provides reliable and ordered data delivery, while UDP provides faster connectionless delivery without guaranteed arrival.",level:"HR"}
+],
+"IT Support": [
+{q:"What is IT Support?",a:"IT Support helps users solve computer, software, hardware and network-related problems.",level:"Beginner"},
+
+{q:"What is an Operating System?",a:"An Operating System manages computer hardware and software. Examples are Windows, Linux and macOS.",level:"Beginner"},
+
+{q:"What is Troubleshooting?",a:"Troubleshooting is the process of identifying and fixing technical problems.",level:"Beginner"},
+
+{q:"What is the difference between Hardware and Software?",a:"Hardware refers to physical computer components, while software refers to programs and applications.",level:"Beginner"},
+
+{q:"What is a Device Driver?",a:"A device driver is software that helps the operating system communicate with hardware devices.",level:"Intermediate"},
+
+{q:"What is Safe Mode?",a:"Safe Mode starts a computer with basic drivers and services to help identify system problems.",level:"Intermediate"},
+
+{q:"What is Remote Desktop?",a:"Remote Desktop allows a user to access and control another computer over a network.",level:"Intermediate"},
+
+{q:"How do you troubleshoot a slow computer?",a:"I check running applications, startup programs, storage space, RAM usage and possible malware.",level:"Advanced"},
+
+{q:"What will you do if a computer cannot connect to the internet?",a:"I will check Wi-Fi or cable connections, restart the router, verify IP settings and troubleshoot network connectivity.",level:"Advanced"},
+
+{q:"How would you handle an angry customer facing a technical issue?",a:"I would listen patiently, understand the problem, communicate politely and provide a suitable solution.",level:"HR"}
+],
+"Medical & Healthcare": [
+{q:"What is the human body?",a:"The human body is made up of different organs and systems that work together.",level:"Beginner"},
+{q:"What are the major organ systems?",a:"Major systems include the nervous, digestive, respiratory, circulatory and skeletal systems.",level:"Beginner"},
+{q:"What are vital signs?",a:"Vital signs include body temperature, pulse rate, respiratory rate and blood pressure.",level:"Beginner"},
+{q:"What is first aid?",a:"First aid is the immediate care given to an injured or ill person before professional medical help arrives.",level:"Beginner"},
+{q:"Why is patient confidentiality important?",a:"It protects patient privacy and maintains trust between patients and healthcare professionals.",level:"Intermediate"}
+],
+"Nursing": [
+{q:"What is Nursing?",a:"Nursing is a healthcare profession focused on caring for patients and promoting their health.",level:"Beginner"},
+
+{q:"What are the main responsibilities of a nurse?",a:"A nurse monitors patients, gives prescribed medicines, maintains records and provides patient care.",level:"Beginner"},
+
+{q:"What are vital signs?",a:"Vital signs include body temperature, pulse rate, respiratory rate and blood pressure.",level:"Beginner"},
+
+{q:"Why is hand hygiene important in nursing?",a:"Hand hygiene prevents the spread of infections and protects patients and healthcare workers.",level:"Beginner"},
+
+{q:"What is first aid?",a:"First aid is the immediate basic care given to an injured or sick person before professional medical treatment.",level:"Intermediate"},
+
+{q:"What is patient confidentiality?",a:"Patient confidentiality means keeping a patient's personal and medical information private.",level:"Intermediate"},
+
+{q:"What is the difference between a symptom and a sign?",a:"A symptom is something a patient feels, while a sign is something that can be observed or measured.",level:"Intermediate"},
+
+{q:"How do you prevent hospital-acquired infections?",a:"By following hand hygiene, using protective equipment, maintaining cleanliness and following infection-control guidelines.",level:"Advanced"},
+
+{q:"What would you do if a patient's condition suddenly worsened?",a:"I would assess the patient, inform the senior nurse or doctor immediately and follow emergency procedures.",level:"Advanced"},
+
+{q:"Why do you want to become a nurse?",a:"I want to become a nurse because I enjoy helping people and want to contribute to patient care and healthcare.",level:"HR"}
+],
+"Pharmacy": [
+{q:"What is Pharmacy?",a:"Pharmacy is the science of preparing, dispensing and safely using medicines.",level:"Beginner"},
+
+{q:"Who is a Pharmacist?",a:"A pharmacist is a healthcare professional who prepares and dispenses medicines and guides patients about their proper use.",level:"Beginner"},
+
+{q:"What is a Drug?",a:"A drug is a substance used to diagnose, prevent or treat a disease.",level:"Beginner"},
+
+{q:"What is a Prescription?",a:"A prescription is a written or electronic instruction from an authorized healthcare professional for medicines.",level:"Beginner"},
+
+{q:"What is the difference between Generic and Brand-name Medicines?",a:"Generic medicines contain the same active ingredient as brand-name medicines but may be sold under a different name.",level:"Intermediate"},
+
+{q:"What are the routes of drug administration?",a:"Common routes include oral, intravenous, intramuscular, topical and subcutaneous.",level:"Intermediate"},
+
+{q:"What is a Side Effect?",a:"A side effect is an unintended effect of a medicine that occurs along with its intended action.",level:"Intermediate"},
+
+{q:"Why is proper medicine storage important?",a:"Proper storage maintains medicine quality, safety and effectiveness. Medicines should be stored according to label instructions.",level:"Advanced"},
+
+{q:"What would you do if you found an incorrect prescription?",a:"I would not dispense the medicine until I verify the prescription with the prescriber.",level:"Advanced"},
+
+{q:"Why do you want to work in Pharmacy?",a:"I want to work in pharmacy because I am interested in medicines and want to help people use them safely.",level:"HR"}
+],
+"Physiotherapy": [
+{q:"What is Physiotherapy?",a:"Physiotherapy is a healthcare treatment that helps people improve movement, strength and physical function.",level:"Beginner"},
+
+{q:"Who is a Physiotherapist?",a:"A physiotherapist is a healthcare professional who helps patients recover from injuries, pain and movement problems.",level:"Beginner"},
+
+{q:"What is the main goal of Physiotherapy?",a:"The main goal is to reduce pain, improve mobility and restore physical function.",level:"Beginner"},
+
+{q:"What is Rehabilitation?",a:"Rehabilitation is the process of helping a person regain physical abilities after an injury, illness or surgery.",level:"Beginner"},
+
+{q:"What is the difference between Active and Passive Exercise?",a:"Active exercises are performed by the patient, while passive exercises are performed with assistance from another person.",level:"Intermediate"},
+
+{q:"What is Range of Motion (ROM)?",a:"Range of Motion is the extent to which a joint can move in different directions.",level:"Intermediate"},
+
+{q:"What is Electrotherapy?",a:"Electrotherapy uses electrical energy as part of treatment to help manage pain and support muscle function.",level:"Intermediate"},
+
+{q:"How do you assess a patient with back pain?",a:"I assess the patient's pain history, posture, movement, muscle strength and range of motion before planning treatment.",level:"Advanced"},
+
+{q:"How would you motivate a patient who is not following exercises?",a:"I would explain the benefits of exercises, listen to their concerns and encourage them with achievable goals.",level:"Advanced"},
+
+{q:"Why do you want to become a Physiotherapist?",a:"I want to become a physiotherapist because I enjoy helping people recover from injuries and improve their quality of life.",level:"HR"}
+],
+
+"Commerce & Finance": [
+{q:"What is Commerce?",a:"Commerce involves the exchange of goods and services between individuals and businesses.",level:"Beginner"},
+{q:"What is accounting?",a:"Accounting is the process of recording, classifying and summarizing financial transactions.",level:"Beginner"},
+{q:"What are the three financial statements?",a:"The main financial statements are the income statement, balance sheet and cash flow statement.",level:"Intermediate"},
+{q:"What is profit and loss?",a:"Profit occurs when revenue is greater than expenses. Loss occurs when expenses are greater than revenue.",level:"Beginner"},
+{q:"What is financial management?",a:"Financial management involves planning and controlling the financial resources of an organization.",level:"Advanced"}
+],
+"Banking": [
+{q:"What is Banking?",a:"Banking is a financial service that involves accepting deposits, providing loans and managing money.",level:"Beginner"},
+
+{q:"What is a Bank?",a:"A bank is a financial institution that accepts deposits and provides services such as loans and money transfers.",level:"Beginner"},
+
+{q:"What is a Savings Account?",a:"A savings account is a bank account used to save money and earn interest.",level:"Beginner"},
+
+{q:"What is a Current Account?",a:"A current account is mainly used by businesses for frequent deposits and withdrawals.",level:"Beginner"},
+
+{q:"What is the difference between NEFT and RTGS?",a:"NEFT transfers funds in batches, while RTGS settles transactions individually in real time.",level:"Intermediate"},
+
+{q:"What is KYC?",a:"KYC stands for Know Your Customer. It is the process of verifying a customer's identity and address.",level:"Intermediate"},
+
+{q:"What is a Fixed Deposit?",a:"A Fixed Deposit is an investment where money is deposited for a fixed period at a specified interest rate.",level:"Intermediate"},
+
+{q:"What is the role of RBI in India?",a:"The Reserve Bank of India regulates the banking system, manages monetary policy and issues currency notes.",level:"Advanced"},
+
+{q:"How would you handle a customer complaint about a failed transaction?",a:"I would listen carefully, verify the transaction details, check its status and guide the customer through the complaint process.",level:"Advanced"},
+
+{q:"Why do you want to work in the banking sector?",a:"I want to work in banking because I am interested in finance, customer service and learning about financial operations.",level:"HR"}
+],
+
+"Insurance": [
+{q:"What is insurance?",a:"Insurance is a financial arrangement that provides protection against specified risks.",level:"Beginner"},
+{q:"What is a premium?",a:"A premium is the amount paid by a policyholder for insurance coverage.",level:"Beginner"},
+{q:"What is a policyholder?",a:"A policyholder is the person or entity that owns an insurance policy.",level:"Intermediate"},
+{q:"What is a claim?",a:"A claim is a formal request to an insurance company for payment under a policy.",level:"Intermediate"}
+],
+
+"CA": [
+{q:"What is Chartered Accountancy?",a:"Chartered Accountancy is a professional field involving accounting, auditing, taxation and financial management.",level:"Beginner"},
+{q:"What is auditing?",a:"Auditing is the independent examination of financial records and statements.",level:"Beginner"},
+{q:"What is GST?",a:"GST stands for Goods and Services Tax. It is an indirect tax on the supply of goods and services.",level:"Beginner"},
+{q:"What is a balance sheet?",a:"A balance sheet shows an organization's assets, liabilities and equity at a particular date.",level:"Intermediate"},
+{q:"What is depreciation?",a:"Depreciation is the systematic allocation of an asset's depreciable cost over its useful life.",level:"Advanced"}
+],
+
+"Company Secretary": [
+{q:"Who is a Company Secretary?",a:"A Company Secretary is a professional who supports corporate governance and legal compliance.",level:"Beginner"},
+{q:"What is corporate governance?",a:"Corporate governance is the system of rules and practices used to direct and control a company.",level:"Beginner"},
+{q:"What is the Companies Act, 2013?",a:"It is an Indian law that regulates companies and their operations.",level:"Intermediate"},
+{q:"What is a board meeting?",a:"A board meeting is a formal meeting of a company's directors to discuss and decide business matters.",level:"Intermediate"}
+],
+
+"Law": [
+{q:"What is law?",a:"Law is a system of rules that regulates behaviour in society.",level:"Beginner"},
+{q:"What is the Constitution of India?",a:"The Constitution is the supreme law of India and defines the country's governing framework.",level:"Beginner"},
+{q:"What is the difference between civil and criminal law?",a:"Civil law deals with disputes between individuals or organizations, while criminal law deals with offences against the law.",level:"Intermediate"},
+{q:"What is a fundamental right?",a:"Fundamental rights are basic rights guaranteed by the Constitution of India.",level:"Beginner"},
+{q:"Why do you want to pursue a career in law?",a:"I am interested in justice, legal research and helping people understand their rights.",level:"HR"}
+],
+
+"Teaching": [
+{q:"What makes a good teacher?",a:"A good teacher explains concepts clearly, understands students and encourages learning.",level:"Beginner"},
+{q:"What is classroom management?",a:"Classroom management means organizing the classroom to create a positive learning environment.",level:"Beginner"},
+{q:"How do you handle a slow learner?",a:"I would understand the student's difficulty and explain the topic using simple examples and practice.",level:"Intermediate"},
+{q:"What is student-centred learning?",a:"Student-centred learning focuses on students' needs, participation and learning activities.",level:"Intermediate"}
+],
+
+"Arts & Humanities": [
+{q:"What are Humanities?",a:"Humanities study human culture, history, language, philosophy and society.",level:"Beginner"},
+{q:"What is critical thinking?",a:"Critical thinking means analysing information carefully before making a decision.",level:"Beginner"},
+{q:"What is research?",a:"Research is a systematic process of collecting and analysing information to answer questions.",level:"Intermediate"},
+{q:"Why are communication skills important?",a:"Communication skills help people share ideas clearly and work effectively with others.",level:"HR"}
+],
+
+"Psychology": [
+{q:"What is Psychology?",a:"Psychology is the scientific study of the mind and behaviour.",level:"Beginner"},
+{q:"What is cognitive psychology?",a:"Cognitive psychology studies mental processes such as memory, thinking and learning.",level:"Intermediate"},
+{q:"What is personality?",a:"Personality refers to the patterns of thoughts, feelings and behaviours of an individual.",level:"Beginner"},
+{q:"What is active listening?",a:"Active listening means paying full attention and understanding what another person communicates.",level:"Intermediate"}
+],
+
+"Journalism": [
+{q:"What is Journalism?",a:"Journalism involves collecting, verifying and presenting news and information to the public.",level:"Beginner"},
+{q:"What are the five Ws and one H?",a:"They are Who, What, When, Where, Why and How, used in news reporting.",level:"Beginner"},
+{q:"What is news verification?",a:"News verification is the process of checking facts and sources before publishing information.",level:"Intermediate"},
+{q:"What is media ethics?",a:"Media ethics includes accuracy, fairness, independence and responsibility in journalism.",level:"Advanced"}
+],
+
+"Content Writing": [
+{q:"What is content writing?",a:"Content writing is creating useful written material for websites, blogs and other platforms.",level:"Beginner"},
+{q:"What is SEO?",a:"SEO stands for Search Engine Optimization. It helps content become more visible in search results.",level:"Beginner"},
+{q:"What is a target audience?",a:"A target audience is the specific group of people for whom content is created.",level:"Intermediate"},
+{q:"How do you make content engaging?",a:"I use clear language, relevant examples, useful information and an appropriate structure.",level:"HR"}
+],
+
+"Design": [
+{q:"What is graphic design?",a:"Graphic design communicates ideas through visual elements such as images, colours and typography.",level:"Beginner"},
+{q:"What is typography?",a:"Typography is the art of arranging text to make it readable and visually appealing.",level:"Beginner"},
+{q:"What is colour theory?",a:"Colour theory explains how colours work together and affect visual communication.",level:"Intermediate"},
+{q:"What is a design portfolio?",a:"A design portfolio is a collection of work that demonstrates a designer's skills and creativity.",level:"Intermediate"}
+],
+
+"Fashion Design": [
+{q:"What is Fashion Design?",a:"Fashion Design involves creating clothing, accessories and fashion concepts.",level:"Beginner"},
+{q:"What is a fashion trend?",a:"A fashion trend is a popular style or design during a particular period.",level:"Beginner"},
+{q:"What is fabric selection?",a:"Fabric selection means choosing suitable materials based on design, comfort and purpose.",level:"Intermediate"},
+{q:"What is a fashion portfolio?",a:"A fashion portfolio presents sketches, designs, projects and creative abilities.",level:"Intermediate"}
+],
+
+"Architecture": [
+{q:"What is Architecture?",a:"Architecture is the art and science of planning and designing buildings and spaces.",level:"Beginner"},
+{q:"What is a floor plan?",a:"A floor plan is a drawing showing the arrangement of spaces in a building from above.",level:"Beginner"},
+{q:"What is sustainable architecture?",a:"Sustainable architecture aims to reduce environmental impact through efficient design and materials.",level:"Intermediate"},
+{q:"What is a building elevation?",a:"A building elevation is a two-dimensional drawing showing the exterior view of a building.",level:"Intermediate"}
+],
+
+"Interior Design": [
+{q:"What is Interior Design?",a:"Interior Design involves planning and designing functional and attractive indoor spaces.",level:"Beginner"},
+{q:"What is space planning?",a:"Space planning organizes furniture and activities to use an area effectively.",level:"Beginner"},
+{q:"What is ambient lighting?",a:"Ambient lighting provides general illumination throughout a room.",level:"Intermediate"},
+{q:"Why is client communication important?",a:"It helps understand client needs, expectations and budget before designing a space.",level:"HR"}
+],
+
+"Engineering": [
+{q:"What is Engineering?",a:"Engineering applies science and mathematics to design and develop solutions to practical problems.",level:"Beginner"},
+{q:"What is a prototype?",a:"A prototype is an early model used to test a design or concept.",level:"Beginner"},
+{q:"What is quality control?",a:"Quality control checks whether products meet required standards.",level:"Intermediate"},
+{q:"How do you solve a technical problem?",a:"I identify the problem, analyse possible causes, test solutions and evaluate the result.",level:"HR"}
+],
+
+"Civil Engineering": [
+{q:"What is Civil Engineering?",a:"Civil Engineering deals with the design, construction and maintenance of infrastructure.",level:"Beginner"},
+{q:"What is concrete?",a:"Concrete is a construction material made using cement, water and aggregates.",level:"Beginner"},
+{q:"What is the purpose of reinforcement in concrete?",a:"Reinforcement improves concrete's ability to resist tensile forces.",level:"Intermediate"},
+{q:"What is a foundation?",a:"A foundation transfers the loads of a structure safely to the ground.",level:"Beginner"}
+],
+
+"Mechanical Engineering": [
+{q:"What is Mechanical Engineering?",a:"Mechanical Engineering deals with machines, mechanisms, energy and manufacturing systems.",level:"Beginner"},
+{q:"What is thermodynamics?",a:"Thermodynamics studies heat, work, energy and their transformations.",level:"Beginner"},
+{q:"What is CAD?",a:"CAD stands for Computer-Aided Design. It is used to create technical drawings and models.",level:"Intermediate"},
+{q:"What is preventive maintenance?",a:"Preventive maintenance involves regular servicing to reduce the chances of equipment failure.",level:"Intermediate"}
+],
+
+"Electrical Engineering": [
+{q:"What is Electrical Engineering?",a:"Electrical Engineering deals with electrical systems, circuits and power generation.",level:"Beginner"},
+{q:"What is voltage?",a:"Voltage is the electrical potential difference between two points.",level:"Beginner"},
+{q:"What is Ohm's Law?",a:"Ohm's Law states that voltage equals current multiplied by resistance.",level:"Beginner"},
+{q:"What is a transformer?",a:"A transformer transfers electrical energy between circuits and changes voltage levels.",level:"Intermediate"}
+],
+
+"Electronics Engineering": [
+{q:"What is Electronics Engineering?",a:"Electronics Engineering deals with electronic circuits, devices and systems.",level:"Beginner"},
+{q:"What is a semiconductor?",a:"A semiconductor is a material whose electrical conductivity lies between a conductor and an insulator.",level:"Beginner"},
+{q:"What is a diode?",a:"A diode is an electronic component that mainly allows current to flow in one direction.",level:"Beginner"},
+{q:"What is a microcontroller?",a:"A microcontroller is a compact integrated circuit used to control electronic systems.",level:"Intermediate"}
+],
+
+"Agriculture": [
+{q:"What is Agriculture?",a:"Agriculture involves growing crops and raising animals for food and other products.",level:"Beginner"},
+{q:"What is crop rotation?",a:"Crop rotation is growing different crops in sequence on the same land.",level:"Beginner"},
+{q:"What is soil fertility?",a:"Soil fertility is the ability of soil to provide essential nutrients for plant growth.",level:"Intermediate"},
+{q:"What is sustainable agriculture?",a:"Sustainable agriculture uses practices that protect natural resources while supporting food production.",level:"Advanced"}
+],
+
+"Veterinary Science": [
+{q:"What is Veterinary Science?",a:"Veterinary Science focuses on animal health, diseases and medical care.",level:"Beginner"},
+{q:"What is vaccination in animals?",a:"Vaccination helps protect animals against specific infectious diseases.",level:"Beginner"},
+{q:"What is animal nutrition?",a:"Animal nutrition studies the nutrients required for animal health and growth.",level:"Intermediate"}
+],
+
+"Hotel Management": [
+{q:"What is Hotel Management?",a:"Hotel Management involves managing hotel operations and guest services.",level:"Beginner"},
+{q:"What is front office management?",a:"Front office management handles guest check-in, check-out and reception services.",level:"Beginner"},
+{q:"How do you handle an unhappy guest?",a:"I listen carefully, remain polite, understand the issue and try to provide a suitable solution.",level:"HR"},
+{q:"What is housekeeping?",a:"Housekeeping maintains cleanliness and order in hotel rooms and public areas.",level:"Intermediate"}
+],
+
+"Tourism Management": [
+{q:"What is Tourism Management?",a:"Tourism Management involves planning and managing travel and tourism services.",level:"Beginner"},
+{q:"What is a travel itinerary?",a:"A travel itinerary is a planned schedule of destinations, activities and travel arrangements.",level:"Beginner"},
+{q:"What is sustainable tourism?",a:"Sustainable tourism aims to reduce negative environmental and social impacts of travel.",level:"Intermediate"}
+],
+
+"Aviation": [
+{q:"What is Aviation?",a:"Aviation refers to the operation and development of aircraft and air transportation.",level:"Beginner"},
+{q:"What is airport ground handling?",a:"Ground handling includes services such as baggage handling, passenger assistance and aircraft support.",level:"Beginner"},
+{q:"Why is safety important in aviation?",a:"Safety is essential to protect passengers, crew, aircraft and airport operations.",level:"HR"}
+],
+
+"Sports": [
+{q:"What is sports management?",a:"Sports management involves organizing and managing sports teams, events and facilities.",level:"Beginner"},
+{q:"What is teamwork in sports?",a:"Teamwork means cooperating with others to achieve a common goal.",level:"Beginner"},
+{q:"What is sports psychology?",a:"Sports psychology studies how mental factors affect athletic performance.",level:"Intermediate"}
+],
+
+"Social Work": [
+{q:"What is Social Work?",a:"Social Work helps individuals and communities improve their well-being and solve social problems.",level:"Beginner"},
+{q:"What is community development?",a:"Community development involves helping communities identify needs and improve local conditions.",level:"Intermediate"},
+{q:"What is empathy?",a:"Empathy is the ability to understand and share another person's feelings.",level:"Beginner"}
+],
+
+"Library Science": [
+{q:"What is Library Science?",a:"Library Science focuses on organizing, managing and providing access to information resources.",level:"Beginner"},
+{q:"What is cataloguing?",a:"Cataloguing creates organized records of library resources.",level:"Beginner"},
+{q:"What is classification in a library?",a:"Library classification organizes books and other resources by subject.",level:"Intermediate"}
+],
+
+"Translation and Languages": [
+{q:"What is translation?",a:"Translation is converting written content from one language into another while preserving its meaning.",level:"Beginner"},
+{q:"What is interpretation?",a:"Interpretation is translating spoken communication between languages.",level:"Beginner"},
+{q:"Why is cultural understanding important in translation?",a:"It helps preserve the intended meaning, tone and cultural context.",level:"Intermediate"}
+],
+
+"Animation": [
+{q:"What is Animation?",a:"Animation creates the illusion of movement through a sequence of images.",level:"Beginner"},
+{q:"What is 2D animation?",a:"2D animation creates movement using two-dimensional drawings or digital images.",level:"Beginner"},
+{q:"What is 3D modelling?",a:"3D modelling creates digital objects with three-dimensional shapes and surfaces.",level:"Intermediate"}
+],
+
+"Photography": [
+{q:"What is Photography?",a:"Photography is the art and process of capturing images using a camera.",level:"Beginner"},
+{q:"What is aperture?",a:"Aperture controls the amount of light entering a camera lens.",level:"Beginner"},
+{q:"What is shutter speed?",a:"Shutter speed controls how long the camera sensor is exposed to light.",level:"Intermediate"},
+{q:"What is ISO?",a:"ISO controls the camera sensor's sensitivity to light.",level:"Intermediate"}
+],
+"Public Health": [
+{q:"What is Public Health?",a:"Public Health focuses on protecting and improving the health of communities.",level:"Beginner"},
+{q:"What is disease prevention?",a:"Disease prevention includes actions that reduce the risk of illness.",level:"Beginner"},
+{q:"What is epidemiology?",a:"Epidemiology studies the distribution and causes of health-related conditions in populations.",level:"Intermediate"}
+],
+
+"Logistics and Supply Chain": [
+{q:"What is Logistics?",a:"Logistics involves planning and managing the movement and storage of goods.",level:"Beginner"},
+{q:"What is Supply Chain Management?",a:"Supply Chain Management coordinates the flow of products, information and resources from suppliers to customers.",level:"Beginner"},
+{q:"What is inventory management?",a:"Inventory management controls the ordering, storage and use of goods.",level:"Intermediate"}
+],
+
+"Event Management": [
+{q:"What is Event Management?",a:"Event Management involves planning, organizing and conducting events.",level:"Beginner"},
+{q:"What is an event budget?",a:"An event budget estimates and controls the expenses and income of an event.",level:"Beginner"},
+{q:"How do you handle last-minute changes?",a:"I stay calm, prioritize important tasks and coordinate with the team to find a solution.",level:"HR"}
+],
+
+"E-commerce": [
+{q:"What is E-commerce?",a:"E-commerce is the buying and selling of goods and services through electronic networks.",level:"Beginner"},
+{q:"What is a payment gateway?",a:"A payment gateway securely processes online payment transactions.",level:"Beginner"},
+{q:"What is conversion rate?",a:"Conversion rate is the percentage of visitors who complete a desired action.",level:"Intermediate"}
+],
+"Research and Development": [
+{q:"What is Research and Development?",a:"Research and Development involves investigating ideas and developing new or improved products and processes.",level:"Beginner"},
+{q:"What is a hypothesis?",a:"A hypothesis is a testable proposed explanation or prediction.",level:"Beginner"},
+{q:"What is a literature review?",a:"A literature review examines existing research related to a topic.",level:"Intermediate"},
+{q:"What is experimental design?",a:"Experimental design plans how to conduct an experiment and collect reliable data.",level:"Advanced"}
+],
+
+"Cloud Security": [
+{q:"What is Cloud Security?",a:"Cloud Security protects cloud-based data, applications and infrastructure.",level:"Beginner"},
+{q:"What is identity and access management?",a:"Identity and Access Management controls who can access systems and resources.",level:"Intermediate"},
+{q:"What is data encryption in cloud computing?",a:"It protects cloud data by converting it into an encoded format.",level:"Intermediate"}
+],
+"MPSC": [
+{q:"What is MPSC?",a:"MPSC is Maharashtra Public Service Commission. It conducts government recruitment examinations.",level:"Beginner"},
+{q:"What is the eligibility for MPSC?",a:"Candidates generally need a bachelor's degree from a recognized university.",level:"Beginner"},
+{q:"What are the stages of MPSC examination?",a:"The main stages are Prelims, Mains and Interview.",level:"Intermediate"}
+],
+
+"UPSC": [
+{q:"What is UPSC?",a:"UPSC is Union Public Service Commission. It conducts civil services examinations.",level:"Beginner"},
+{q:"What is the eligibility for UPSC?",a:"A candidate generally needs a bachelor's degree from a recognized university.",level:"Beginner"},
+{q:"What are the stages of UPSC CSE?",a:"The stages are Preliminary Examination, Main Examination and Interview.",level:"Intermediate"}
+],
+
+"Police Services": [
+{q:"What is the role of police?",a:"Police maintain law and order and protect citizens.",level:"Beginner"},
+{q:"What qualities are required to become a police officer?",a:"Discipline, honesty, fitness, courage and communication skills are important.",level:"Intermediate"},
+{q:"What is the importance of investigation?",a:"Investigation helps collect evidence and identify the person responsible for a crime.",level:"Advanced"}
+],
+
+"Defence Services": [
+{q:"What are defence services?",a:"Defence services protect the country from external threats.",level:"Beginner"},
+{q:"Name the three main defence forces of India.",a:"Indian Army, Indian Navy and Indian Air Force.",level:"Beginner"},
+{q:"What qualities are required for defence services?",a:"Discipline, leadership, physical fitness and teamwork are important.",level:"Intermediate"}
+],
+
+"Science & Research": [
+{q:"What is scientific research?",a:"Scientific research is a systematic process of studying problems and discovering new knowledge.",level:"Beginner"},
+{q:"What is a hypothesis?",a:"A hypothesis is a testable explanation or prediction.",level:"Intermediate"},
+{q:"Why is data collection important in research?",a:"It provides information required for analysis and conclusions.",level:"Advanced"}
+],
+
+"Physics": [
+{q:"What is Physics?",a:"Physics is the branch of science that studies matter, energy and their interactions.",level:"Beginner"},
+{q:"What is Newton's first law?",a:"An object remains at rest or in uniform motion unless acted upon by an external force.",level:"Intermediate"},
+{q:"What is the SI unit of force?",a:"The SI unit of force is Newton.",level:"Beginner"}
+],
+
+"Chemistry": [
+{q:"What is Chemistry?",a:"Chemistry is the study of matter, its properties and reactions.",level:"Beginner"},
+{q:"What is an atom?",a:"An atom is the smallest unit of an element that retains its chemical properties.",level:"Beginner"},
+{q:"What is pH?",a:"pH measures how acidic or basic a solution is.",level:"Intermediate"}
+],
+
+"Mathematics": [
+{q:"What is Mathematics?",a:"Mathematics is the study of numbers, quantities, patterns and structures.",level:"Beginner"},
+{q:"What is a prime number?",a:"A prime number has exactly two factors: 1 and itself.",level:"Beginner"},
+{q:"What is probability?",a:"Probability measures the chance of an event occurring.",level:"Intermediate"}
+],
+
+"Biotechnology": [
+{q:"What is Biotechnology?",a:"Biotechnology uses living organisms and biological systems to develop useful products.",level:"Beginner"},
+{q:"What is DNA?",a:"DNA carries genetic information in living organisms.",level:"Beginner"},
+{q:"What is genetic engineering?",a:"Genetic engineering is the process of modifying an organism's DNA.",level:"Intermediate"}
+],
+
+"Microbiology": [
+{q:"What is Microbiology?",a:"Microbiology is the study of microorganisms such as bacteria, viruses and fungi.",level:"Beginner"},
+{q:"What are microorganisms?",a:"Microorganisms are tiny living organisms that usually require a microscope to be seen.",level:"Beginner"},
+{q:"What is the importance of microbiology?",a:"It helps in medicine, food production, agriculture and environmental research.",level:"Intermediate"}
+],
+"Forensic Science": [
+{q:"What is Forensic Science?",a:"Forensic Science applies scientific methods to investigate crimes.",level:"Beginner"},
+{q:"What is fingerprint analysis?",a:"It is the study of fingerprints to identify individuals.",level:"Intermediate"},
+{q:"What is DNA profiling?",a:"DNA profiling helps identify individuals using their genetic information.",level:"Advanced"}
+],
+
+"Environmental Science": [
+{q:"What is Environmental Science?",a:"It is the study of the environment and human interaction with it.",level:"Beginner"},
+{q:"What is pollution?",a:"Pollution is the introduction of harmful substances into the environment.",level:"Beginner"},
+{q:"What is sustainable development?",a:"It means meeting present needs without harming future generations.",level:"Intermediate"}
+],
+
+"Human Resources": [
+{q:"What is Human Resource Management?",a:"HRM manages employees and supports organizational goals.",level:"Beginner"},
+{q:"What is recruitment?",a:"Recruitment is the process of finding and attracting suitable candidates.",level:"Beginner"},
+{q:"What is employee engagement?",a:"It refers to employees' involvement and commitment towards their organization.",level:"Intermediate"}
+],
+
+"Marketing": [
+{q:"What is Marketing?",a:"Marketing promotes products and services to attract customers.",level:"Beginner"},
+{q:"What are the 4 Ps of Marketing?",a:"Product, Price, Place and Promotion.",level:"Beginner"},
+{q:"What is market research?",a:"Market research collects information about customers and competitors.",level:"Intermediate"}
+],
+
+"Digital Marketing": [
+{q:"What is Digital Marketing?",a:"Digital Marketing promotes products and services through online platforms.",level:"Beginner"},
+{q:"What is SEO?",a:"SEO improves a website's visibility in search engine results.",level:"Beginner"},
+{q:"What is social media marketing?",a:"It uses social media platforms to promote brands and connect with customers.",level:"Intermediate"}
+],
+
+"Economics": [
+{q:"What is Economics?",a:"Economics studies how people use limited resources to satisfy their needs.",level:"Beginner"},
+{q:"What is demand?",a:"Demand is the quantity of a product consumers are willing and able to buy.",level:"Beginner"},
+{q:"What is inflation?",a:"Inflation is the general increase in prices over time.",level:"Intermediate"}
+],
+
+"Humanities & Languages": [
+{q:"What are Humanities?",a:"Humanities study human culture, history, literature and society.",level:"Beginner"},
+{q:"Why are communication skills important?",a:"They help people express ideas clearly and understand others.",level:"Beginner"},
+{q:"What is translation?",a:"Translation converts written content from one language into another.",level:"Intermediate"}
+],
+
+"Sales": [
+{q:"What is Sales?",a:"Sales is the process of selling products or services to customers.",level:"Beginner"},
+{q:"What is customer relationship management?",a:"CRM helps businesses manage customer interactions and relationships.",level:"Intermediate"},
+{q:"How do you handle customer objections?",a:"I listen carefully, understand the concern and explain a suitable solution.",level:"HR"}
+],
+
+"Entrepreneurship": [
+{q:"What is Entrepreneurship?",a:"Entrepreneurship is the process of starting and managing a business.",level:"Beginner"},
+{q:"Who is an entrepreneur?",a:"An entrepreneur is a person who starts and manages a business venture.",level:"Beginner"},
+{q:"What is a business plan?",a:"A business plan describes business goals, strategies and financial planning.",level:"Intermediate"}
+],
+
+"Pharmacy Assistant": [
+{q:"What is the role of a Pharmacy Assistant?",a:"A Pharmacy Assistant supports pharmacists in daily pharmacy activities.",level:"Beginner"},
+{q:"Why is medicine storage important?",a:"Proper storage maintains medicine quality and safety.",level:"Intermediate"},
+{q:"How should customer questions be handled?",a:"Listen carefully and refer medical questions to a qualified pharmacist.",level:"HR"}
+],
+
+"Air Force": [
+{q:"What is the Indian Air Force?",a:"It is the air warfare branch of the Indian Armed Forces.",level:"Beginner"},
+{q:"What is the role of the Air Force?",a:"It protects Indian airspace and supports national defence.",level:"Beginner"},
+{q:"What qualities are required?",a:"Discipline, fitness, teamwork and leadership are important.",level:"HR"}
+],
+
+"Indian Navy": [
+{q:"What is the Indian Navy?",a:"It is the naval branch of the Indian Armed Forces.",level:"Beginner"},
+{q:"What is the main role of the Navy?",a:"It protects India's maritime interests and territorial waters.",level:"Beginner"},
+{q:"What qualities are important in Navy officers?",a:"Leadership, discipline, teamwork and physical fitness are important.",level:"HR"}
+],
+
+"Indian Army": [
+{q:"What is the Indian Army?",a:"It is the land-based branch of the Indian Armed Forces.",level:"Beginner"},
+{q:"What is the role of the Indian Army?",a:"It protects the country and supports disaster relief operations.",level:"Beginner"},
+{q:"Why is discipline important in the Army?",a:"Discipline helps maintain teamwork, order and effective performance.",level:"HR"}
+]
+
+};
+
+
+const careerField = document.getElementById("careerField");
+const searchQuestion = document.getElementById("searchQuestion");
+const levelFilter = document.getElementById("levelFilter");
+const questionResults = document.getElementById("questionResults");
+const count = document.getElementById("count");
+
+// Add career fields to dropdown
+Object.keys(interviewData).forEach(field => {
+    const option = document.createElement("option");
+    option.value = field;
+    option.textContent = field;
+    careerField.appendChild(option);
+});
+let currentQuestions = [];
+
+function showQuestions() {
+    const field = careerField.value;
+    const search = searchQuestion.value.trim().toLowerCase();
+    const level = levelFilter.value;
+
+    questionResults.innerHTML = "";
+
+    if (!field || !interviewData[field]) {
+        count.textContent = "Total Questions: 0";
+        questionResults.innerHTML =
+            '<div class="no-result">Please select a Career Field.</div>';
+        return;
+    }
+
+    let filtered = interviewData[field].filter(item => {
+        const matchesSearch =
+            item.q.toLowerCase().includes(search) ||
+            item.a.toLowerCase().includes(search);
+
+        const matchesLevel =
+            level === "All" || item.level === level;
+
+        return matchesSearch && matchesLevel;
+    });
+
+    // Random order
+    filtered.sort(() => Math.random() - 0.5);
+
+    currentQuestions = filtered.slice(0, 10);
+
+    displayQuestions();
+}
+
+function displayQuestions() {
+    questionResults.innerHTML = "";
+
+    count.textContent =
+        "Total Questions: " + currentQuestions.length;
+
+    if (currentQuestions.length === 0) {
+        questionResults.innerHTML =
+            '<div class="no-result">No questions found.</div>';
+        return;
+    }
+
+    currentQuestions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Q" + (index + 1) + ". " + item.q;
+
+        const levelText = document.createElement("span");
+        levelText.className = "level";
+        levelText.textContent = item.level;
+
+        const button = document.createElement("button");
+        button.textContent = "Show Answer";
+
+        const answer = document.createElement("p");
+        answer.className = "answer";
+        answer.textContent = "Answer: " + item.a;
+
+        button.addEventListener("click", () => {
+            const hidden = answer.style.display === "none";
+            answer.style.display = hidden ? "block" : "none";
+            button.textContent = hidden ? "Hide Answer" : "Show Answer";
+        });
+
+        card.appendChild(heading);
+        card.appendChild(levelText);
+        card.appendChild(document.createElement("br"));
+        card.appendChild(button);
+        card.appendChild(answer);
+
+        questionResults.appendChild(card);
+    });
+}
+
+document.getElementById("generateBtn").addEventListener("click", showQuestions);
+
+document.getElementById("moreBtn").addEventListener("click", showQuestions);
+
+careerField.addEventListener("change", showQuestions);
+searchQuestion.addEventListener("input", showQuestions);
+levelFilter.addEventListener("change", showQuestions);
+
+
+</script>
+
+</body>
+</html>

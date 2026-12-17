@@ -1,0 +1,446 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerGuide AI - Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.welcome, .section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.profile {
+    line-height: 2;
+    margin-top: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000010;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.progress-bg {
+    background: #e5e7eb;
+    height: 14px;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #2563eb;
+    height: 100%;
+    width: 0%;
+    transition: 0.5s;
+}
+
+.card a, .edit-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.card a:hover, .edit-btn:hover {
+    background: #172554;
+}
+
+.activity-list {
+    line-height: 2.5;
+    padding-left: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 CareerGuide AI</h1>
+    <p>Your Smart Career Planning Assistant</p>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2 id="welcomeName">Welcome to CareerGuide AI!</h2>
+        <p>Explore careers, colleges, exams, jobs and scholarships in one place.</p>
+
+        <hr style="margin:20px 0;">
+
+        <h3>👤 Student Profile</h3>
+
+        <div class="profile">
+            <p><b>Student Name:</b> <span id="studentName">Not provided</span></p>
+            <p><b>12th Marks:</b> <span id="studentMarks">Not provided</span></p>
+            <p><b>Stream:</b> <span id="studentStream">Not provided</span></p>
+            <p><b>Category:</b> <span id="studentCategory">Not provided</span></p>
+            <p><b>Career Interest:</b> <span id="studentInterest">Not provided</span></p>
+        </div>
+
+        <a class="edit-btn" href="{{ url_for('student') }}">Edit Student Information</a>
+    </section>
+
+    <!-- PROGRESS OVERVIEW -->
+    <section class="section">
+        <h2>📊 Progress Overview</h2>
+        <p>Student Profile Completion: <b id="progressText">0%</b></p>
+
+        <div class="progress-bg">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <p id="progressMessage">Complete your student profile to get started.</p>
+    </section>
+
+    <!-- QUICK STATISTICS -->
+    <h2>📈 Quick Statistics</h2>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Career Fields</h3>
+            <div class="number">Explore</div>
+            <p>Discover career opportunities.</p>
+            <a href="{{ url_for('career_fields') }}">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>Dashboard Modules</h3>
+            <div class="number" id="moduleCount">8</div>
+            <p>Available project sections.</p>
+        </div>
+
+        <div class="card">
+            <h3>Recent Activities</h3>
+            <div class="number" id="activityCount">0</div>
+            <p>Sections recently visited.</p>
+        </div>
+
+        <div class="card">
+            <h3>Career Interest</h3>
+            <div class="number" id="careerCount">0</div>
+            <p>Selected career interests.</p>
+        </div>
+    </section>
+
+    <!-- DASHBOARD MODULES -->
+    <h2>🚀 Explore Dashboard</h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>👤 Student Registration</h3>
+            <p>Enter and update your educational details.</p>
+            <a href="{{ url_for('student') }}" data-module="Student Registration">Register</a>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Career Fields</h3>
+            <p>Explore different career opportunities.</p>
+            <a href="{{ url_for('career_fields') }}" data-module="Career Fields">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>🏫 College Finder</h3>
+            <p>Find colleges for your education.</p>
+            <a href="{{ url_for('college') }}" data-module="College Finder">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>📝 Entrance Exams</h3>
+            <p>Explore entrance examination details.</p>
+            <a href="{{ url_for('entrance_exam') }}" data-module="Entrance Exams">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>💼 Jobs & Internships</h3>
+            <p>Find job and internship opportunities.</p>
+            <a href="{{ url_for('job') }}" data-module="Jobs & Internships">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>🎤 Interview Preparation</h3>
+            <p>Prepare for your interviews.</p>
+            <a href="{{ url_for('interview') }}" data-module="Interview Preparation">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>🎓 Scholarships</h3>
+            <p>Explore scholarship opportunities.</p>
+            <a href="{{ url_for('scholarship') }}" data-module="Scholarships">Explore</a>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Career Recommendations</h3>
+            <p>Get career suggestions based on your interests.</p>
+            <a href="{{ url_for('recommendation') }}" data-module="AI Recommendations">View Recommendations</a>
+        </div>
+
+    </section>
+    <!-- AI VISUAL STATISTICS -->
+<section class="section">
+    <h2>🤖 AI Visual Statistics</h2>
+
+    <h3>Profile Completion</h3>
+    <div class="progress-bg">
+        <div class="progress-fill" id="chartProgress"></div>
+    </div>
+    <p id="chartProgressText">0% Complete</p>
+
+    <hr style="margin:20px 0;">
+
+    <h3>Career Interest</h3>
+    <p id="chartCareer">No career selected</p>
+
+    <hr style="margin:20px 0;">
+
+    <h3>Module Activity</h3>
+    <div id="moduleChart"></div>
+</section>
+
+    <!-- RECENT ACTIVITY -->
+    <section class="section">
+        <h2>🕒 Recent Activity</h2>
+        <ul class="activity-list" id="activityList">
+            <li>No activity yet. Explore a dashboard section!</li>
+        </ul>
+        <button class="edit-btn" type="button" onclick="clearActivity()">
+            Clear Activity
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CareerGuide AI | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// STUDENT PROFILE
+const student = JSON.parse(
+    localStorage.getItem("careerGuideStudent") || "null"
+);
+
+if (student) {
+    document.getElementById("welcomeName").textContent =
+        "Welcome, " + (student.fullName || "Student") + "!";
+
+    document.getElementById("studentName").textContent =
+        student.fullName || "Not provided";
+
+    document.getElementById("studentMarks").textContent =
+        student.marks12 ? student.marks12 + "%" : "Not provided";
+
+    document.getElementById("studentStream").textContent =
+        student.stream || "Not provided";
+
+    document.getElementById("studentCategory").textContent =
+        student.category || "Not provided";
+
+    document.getElementById("studentInterest").textContent =
+        student.career || "Not provided";
+}
+
+// PROFILE COMPLETION
+const fields = student ? [
+    student.fullName,
+    student.marks12,
+    student.stream,
+    student.category,
+    student.career
+] : [];
+
+const completed = fields.filter(value =>
+    value !== null && value !== undefined && String(value).trim() !== ""
+).length;
+
+const progress = Math.round((completed / 5) * 100);
+
+document.getElementById("progressText").textContent = progress + "%";
+document.getElementById("progressBar").style.width = progress + "%";
+
+document.getElementById("progressMessage").textContent =
+    progress === 100
+    ? "Excellent! Your student profile is complete."
+    : "Complete " + (5 - completed) + " more profile fields.";
+
+// CAREER INTEREST
+document.getElementById("careerCount").textContent =
+    student && student.career ? "1" : "0";
+
+// RECENT ACTIVITY
+function loadActivity() {
+    const activity = JSON.parse(
+        localStorage.getItem("careerGuideActivity") || "[]"
+    );
+
+    const list = document.getElementById("activityList");
+    list.innerHTML = "";
+
+    document.getElementById("activityCount").textContent = activity.length;
+
+    if (activity.length === 0) {
+        list.innerHTML = "<li>No activity yet. Explore a dashboard section!</li>";
+        return;
+    }
+
+    activity.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+// SAVE ACTIVITY WHEN A MODULE IS OPENED
+document.querySelectorAll("[data-module]").forEach(link => {
+    link.addEventListener("click", function() {
+        let activity = JSON.parse(
+            localStorage.getItem("careerGuideActivity") || "[]"
+        );
+
+        activity.unshift(
+            this.dataset.module + " - " + new Date().toLocaleString()
+        );
+
+        activity = activity.slice(0, 10);
+
+        localStorage.setItem(
+            "careerGuideActivity",
+            JSON.stringify(activity)
+        );
+    });
+});
+
+// CLEAR ACTIVITY
+function clearActivity() {
+    localStorage.removeItem("careerGuideActivity");
+    loadActivity();
+}
+// AI VISUAL STATISTICS
+
+document.getElementById("chartProgress").style.width =
+    progress + "%";
+
+document.getElementById("chartProgressText").textContent =
+    progress + "% Complete";
+
+document.getElementById("chartCareer").textContent =
+    student && student.career
+    ? student.career
+    : "No career selected";
+
+function showModuleChart() {
+    const activity = JSON.parse(
+        localStorage.getItem("careerGuideActivity") || "[]"
+    );
+
+    const counts = {};
+
+    activity.forEach(item => {
+        const name = item.split(" - ")[0];
+        counts[name] = (counts[name] || 0) + 1;
+    });
+
+    const chart = document.getElementById("moduleChart");
+    chart.innerHTML = "";
+
+    Object.keys(counts).forEach(name => {
+        const row = document.createElement("p");
+        row.style.margin = "12px 0";
+        row.textContent = name + ": " + counts[name] + " visits";
+        chart.appendChild(row);
+    });
+
+    if (Object.keys(counts).length === 0) {
+        chart.textContent = "No module activity yet.";
+    }
+}
+
+showModuleChart();
+loadActivity();
+
+</script>
+
+</body>
+</html>

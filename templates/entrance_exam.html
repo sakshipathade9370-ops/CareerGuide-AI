@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrance Exam Finder</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ font-family:Arial,sans-serif;
+ background:#f2f4ff;color:#252747
+}
+.container{
+ max-width:850px;margin:auto;
+ background:white;padding:22px;
+ border-radius:15px;
+ box-shadow:0 4px 15px #0001
+}
+h1{text-align:center;color:#4933ad}
+.subtitle{text-align:center;color:#666}
+label{display:block;margin-top:18px;font-weight:bold}
+select,button{
+ width:100%;padding:13px;margin-top:8px;
+ border:1px solid #ccc;border-radius:8px;
+ font-size:15px
+}
+button{
+ background:#5639c7;color:white;
+ border:0;font-weight:bold;cursor:pointer;
+ margin-top:22px
+}
+.exam-card{
+ background:#f5f3ff;
+ border-left:5px solid #6545d5;
+ padding:15px;margin:12px 0;
+ border-radius:8px
+}
+.exam-card h3{color:#4933ad;margin-top:0}
+.tag{
+ display:inline-block;background:#e5dfff;
+ color:#4933ad;padding:5px 9px;
+ border-radius:5px;font-size:12px
+}
+.notice{
+ background:#fff7df;padding:12px;
+ border-radius:8px;margin-top:20px;
+ font-size:13px
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🎓 Entrance Exam Finder</h1>
+<p class="subtitle">Find entrance and competitive exams according to your course.</p>
+
+<label>Select Your Course</label>
+<select id="course">
+<option value="">-- Select Course --</option>
+
+<optgroup label="Engineering">
+<option>B.Tech</option>
+<option>Engineering</option>
+<option>B.Arch</option>
+<option>B.Planning</option>
+<option>Civil Engineering</option>
+<option>Mechanical Engineering</option>
+<option>Electrical Engineering</option>
+<option>Computer Engineering</option>
+<option>Robotics</option>
+<option>Cloud Computing</option>
+<option>Cyber Security</option>
+<option>Game Development</option>
+<option>Software Testing</option>
+<option>Database Administration</option>
+</optgroup>
+
+<optgroup label="Computer and Data Science">
+<option>BCA</option>
+<option>B.Sc Computer Science</option>
+<option>B.Sc IT</option>
+<option>B.Sc Data Science</option>
+<option>Data Analytics</option>
+<option>MCA</option>
+<option>M.Tech</option>
+</optgroup>
+
+<optgroup label="Science and Research">
+<option>B.Sc Mathematics</option>
+<option>B.Sc Physics</option>
+<option>B.Sc Chemistry</option>
+<option>B.Sc Biology</option>
+<option>B.Sc Biotechnology</option>
+<option>Microbiology</option>
+<option>Forensic Science</option>
+<option>Environmental Science</option>
+<option>Research</option>
+<option>B.Sc Agriculture</option>
+</optgroup>
+
+<optgroup label="Medical and Healthcare">
+<option>MBBS</option>
+<option>BDS</option>
+<option>BAMS</option>
+<option>BHMS</option>
+<option>BUMS</option>
+<option>B.Pharmacy</option>
+<option>B.Sc Nursing</option>
+<option>Physiotherapy</option>
+<option>Nutrition</option>
+<option>Veterinary Science</option>
+<option>Medical Laboratory Technology</option>
+<option>Public Health</option>
+</optgroup>
+
+<optgroup label="Commerce and Finance">
+<option>B.Com</option>
+<option>B.Com Accounting and Finance</option>
+<option>BBA</option>
+<option>BMS</option>
+<option>BBA Banking</option>
+<option>Economics</option>
+<option>CA</option>
+<option>Company Secretary</option>
+<option>Banking</option>
+<option>Insurance</option>
+<option>MBA</option>
+</optgroup>
+
+<optgroup label="Arts and Humanities">
+<option>BA</option>
+<option>BA English</option>
+<option>BA Marathi</option>
+<option>BA Hindi</option>
+<option>BA Economics</option>
+<option>BA History</option>
+<option>BA Geography</option>
+<option>BA Political Science</option>
+<option>BA Psychology</option>
+<option>BA Sociology</option>
+<option>BA Philosophy</option>
+<option>BA Journalism</option>
+<option>BA Social Work</option>
+<option>BA Education</option>
+<option>BA French</option>
+</optgroup>
+
+<optgroup label="Law and Government">
+<option>LLB</option>
+<option>BA LLB</option>
+<option>Police Services</option>
+<option>Civil Services</option>
+<option>Defence</option>
+</optgroup>
+
+<optgroup label="Design and Creative">
+<option>B.Des</option>
+<option>Fashion Design</option>
+<option>BFA</option>
+<option>Animation</option>
+<option>UI/UX Design</option>
+<option>Interior Design</option>
+<option>Photography</option>
+<option>Digital Media</option>
+<option>Digital Marketing</option>
+<option>Content Writing</option>
+</optgroup>
+
+<optgroup label="Other Courses">
+<option>Hotel Management</option>
+<option>Tourism Management</option>
+<option>B.Ed</option>
+<option>Teaching</option>
+<option>Aviation</option>
+<option>Sports</option>
+<option>Entrepreneurship</option>
+<option>Logistics</option>
+<option>Event Management</option>
+<option>Architecture</option>
+</optgroup>
+</select>
+
+<label>Select Exam Category</label>
+<select id="category">
+<option value="all">All Exams</option>
+<option value="admission">Entrance / Admission Exams</option>
+<option value="government">Government / Competitive Exams</option>
+</select>
+
+<button onclick="findExams()">Find Exams</button>
+
+<button onclick="resetExams()" style="background:#777;">
+    Reset
+</button>
+
+<div id="results"></div>
+
+<div class="notice">
+<strong>Note:</strong> Exam eligibility, age limits and admission rules may vary. Always check the official exam notification before applying.
+</div>
+
+</div>
+
+<script>
+
+const engineering = [
+["JEE Main","Engineering admission","NTA","admission"],
+["MHT-CET","Maharashtra engineering admission","State CET Cell","admission"],
+["BITSAT","BITS admission","BITS","admission"],
+["VITEEE","VIT admission","VIT","admission"],
+["GATE","Postgraduate admission and technical opportunities","IITs","both"],
+["SSC JE","Junior Engineer recruitment","SSC","government"]
+];
+
+const computer = [
+["CUET UG","University admission","NTA","admission"],
+["MAH BCA CET","Maharashtra BCA admission","State CET Cell","admission"],
+["NIMCET","MCA admission","NITs","admission"],
+["MAH MCA CET","Maharashtra MCA admission","State CET Cell","admission"],
+["GATE Data Science and AI","Higher studies where eligible","GATE","admission"],
+["SSC CGL","Government recruitment","SSC","government"],
+["IBPS PO","Banking recruitment","IBPS","government"]
+];
+
+const science = [
+["CUET UG","University admission","NTA","admission"],
+["CUET PG","Postgraduate admission","NTA","admission"],
+["IIT JAM","M.Sc admission in participating institutes","IITs","admission"],
+["CSIR UGC NET","Research fellowship and assistant professor eligibility","NTA","government"],
+["GATE","Postgraduate and research opportunities","IITs","admission"],
+["ICAR AIEEA","Agriculture admission where applicable","ICAR","admission"]
+];
+
+const medical = [
+["NEET UG","Medical and related course admission","NTA","admission"],
+["NEET PG","Postgraduate medical admission","NBEMS","admission"],
+["AIAPGET","Postgraduate AYUSH admission","NTA","admission"],
+["GPAT","Postgraduate pharmacy admission","NBEMS","admission"],
+["AIIMS B.Sc Nursing Entrance","Nursing admission","AIIMS","admission"],
+["NORCET","Nursing officer recruitment for eligible candidates","AIIMS","government"]
+];
+
+const commerce = [
+["CUET UG","University admission","NTA","admission"],
+["MAH BBA CET","Maharashtra management admission","State CET Cell","admission"],
+["IPMAT","Integrated management admission","IIMs","admission"],
+["CAT","MBA admission","IIMs","admission"],
+["CMAT","MBA admission","NTA","admission"],
+["CA Foundation","Chartered Accountancy entry","ICAI","admission"],
+["CSEET","Company Secretary entry","ICSI","admission"],
+["IBPS PO","Bank officer recruitment","IBPS","government"],
+["SBI PO","Bank officer recruitment","SBI","government"],
+["RBI Grade B","Central bank recruitment","RBI","government"],
+["SSC CGL","Government recruitment","SSC","government"]
+];
+
+const arts = [
+["CUET UG","University admission","NTA","admission"],
+["CUET PG","Postgraduate admission","NTA","admission"],
+["UPSC Civil Services","Civil services recruitment","UPSC","government"],
+["MPSC State Services","Maharashtra government recruitment","MPSC","government"],
+["SSC CGL","Government recruitment","SSC","government"],
+["UGC NET","Assistant professor eligibility after required qualification","NTA","government"]
+];
+
+const law = [
+["MH CET Law","Law admission in Maharashtra","State CET Cell","admission"],
+["CLAT","National law university admission","Consortium of NLUs","admission"],
+["AILET","NLU Delhi admission","NLU Delhi","admission"],
+["AIBE","Advocate certification after eligible law degree","BCI","government"],
+["Judicial Services Exam","Judicial officer recruitment","Respective State","government"]
+];
+
+const design = [
+["UCEED","Design admission","IIT Bombay","admission"],
+["NID DAT","Design admission","NID","admission"],
+["NIFT Entrance Exam","Fashion design admission","NIFT","admission"],
+["NATA","Architecture admission","Council of Architecture","admission"],
+["JEE Main Paper 2A","B.Arch admission","NTA","admission"],
+["JEE Main Paper 2B","B.Planning admission","NTA","admission"]
+];
+
+const other = [
+["NCHM JEE","Hotel management admission","NTA","admission"],
+["MAH BHMCT CET","Maharashtra hotel management admission","State CET Cell","admission"],
+["MAH B.Ed CET","B.Ed admission","State CET Cell","admission"],
+["CTET","Teacher eligibility","CBSE","government"],
+["MAHA TET","Maharashtra teacher eligibility","MSCE","government"],
+["NDA","Defence officer entry","UPSC","government"],
+["CDS","Defence officer entry","UPSC","government"],
+["AFCAT","Air Force officer entry","Indian Air Force","government"],
+["Agniveer","Armed forces recruitment","Indian Armed Forces","government"],
+["MPSC PSI","Police sub-inspector recruitment","MPSC","government"],
+["Maharashtra Police Bharti","Police recruitment","Maharashtra Police","government"],
+["SSC GD","Central armed police recruitment","SSC","government"],
+["UPSC CAPF","Assistant commandant recruitment","UPSC","government"]
+];
+
+const examData = {};
+
+function assign(courses, data) {
+ courses.forEach(course => {
+  examData[course] = data;
+ });
+}
+
+assign([
+ "B.Tech","Engineering","Civil Engineering",
+ "Mechanical Engineering","Electrical Engineering",
+ "Computer Engineering","Robotics","Cloud Computing",
+ "Cyber Security","Game Development","Software Testing",
+ "Database Administration"
+], engineering);
+
+assign([
+ "BCA","B.Sc Computer Science","B.Sc IT",
+ "B.Sc Data Science","Data Analytics","MCA","M.Tech"
+], computer);
+
+assign([
+ "B.Sc Mathematics","B.Sc Physics","B.Sc Chemistry",
+ "B.Sc Biology","B.Sc Biotechnology","Microbiology",
+ "Forensic Science","Environmental Science","Research",
+ "B.Sc Agriculture"
+], science);
+
+assign([
+ "MBBS","BDS","BAMS","BHMS","BUMS","B.Pharmacy",
+ "B.Sc Nursing","Physiotherapy","Nutrition",
+ "Veterinary Science","Medical Laboratory Technology",
+ "Public Health"
+], medical);
+
+assign([
+ "B.Com","B.Com Accounting and Finance","BBA","BMS",
+ "BBA Banking","Economics","CA","Company Secretary",
+ "Banking","Insurance","MBA"
+], commerce);
+
+assign([
+ "BA","BA English","BA Marathi","BA Hindi",
+ "BA Economics","BA History","BA Geography",
+ "BA Political Science","BA Psychology","BA Sociology",
+ "BA Philosophy","BA Journalism","BA Social Work",
+ "BA Education","BA French"
+], arts);
+
+assign(["LLB","BA LLB"], law);
+
+assign([
+ "B.Des","Fashion Design","BFA","Animation",
+ "UI/UX Design","Interior Design","Photography",
+ "Digital Media","Digital Marketing","Content Writing",
+ "B.Arch","B.Planning","Architecture"
+], design);
+
+assign([
+ "Hotel Management","Tourism Management","B.Ed",
+ "Teaching","Aviation","Sports","Entrepreneurship",
+ "Logistics","Event Management","Police Services",
+ "Civil Services","Defence"
+], other);
+
+function findExams() {
+ const course = document.getElementById("course").value;
+ const category = document.getElementById("category").value;
+ const results = document.getElementById("results");
+
+ results.innerHTML = "";
+
+ if(course === "") {
+  results.innerHTML =
+   "<p style='color:red'>Please select your course first.</p>";
+  return;
+ }
+
+ const exams = examData[course] || [];
+ const filtered = category === "all"
+  ? exams
+  : exams.filter(exam => exam[3] === category || exam[3] === "both");
+
+ if(filtered.length === 0) {
+  results.innerHTML = "<h3>No exams found for this category.</h3>";
+  return;
+ }
+
+ results.innerHTML =
+  "<h2>Exams for " + course + "</h2>" +
+  "<p>Total exams found: " + filtered.length + "</p>";
+
+ filtered.forEach(exam => {
+
+ let eligibility = "Eligibility depends on the exam. Check the latest official notification.";
+
+ let age = "Age limit varies by exam, category and applicable rules. Check official notification.";
+
+ let admission = "Admission is based on the exam score, merit list, counselling and seat availability, wherever applicable.";
+
+ let application = "Visit the official website, register, fill the application form, upload documents and pay the fee.";
+
+ let website = "https://www.google.com/search?q=" +
+               encodeURIComponent(exam[0] + " official website");
+
+ if (exam[0].includes("JEE Main")) {
+  eligibility = "Students who have passed or are appearing in Class 12 with required subjects can apply, subject to current rules.";
+  age = "No fixed age limit under the usual JEE Main rules. Year of passing and attempt limits apply.";
+  admission = "Admission through JEE Main rank, JoSAA or other counselling and institute eligibility.";
+  website = "https://jeemain.nta.nic.in/";
+ }
+
+ else if (exam[0].includes("NEET UG")) {
+  eligibility = "Class 12 or equivalent with Physics, Chemistry, Biology/Biotechnology and English, subject to current rules.";
+  age = "Minimum age is generally 17 years by 31 December of the admission year. Check current rules.";
+  admission = "Admission through NEET UG score, merit list and counselling.";
+  website = "https://neet.nta.nic.in/";
+ }
+
+ else if (exam[0].includes("MHT-CET")) {
+  eligibility = "Required qualifying examination and subjects depend on the course.";
+  age = "Check the current Maharashtra CET information brochure.";
+  admission = "Admission through CET score, merit list and CAP counselling.";
+  website = "https://cetcell.mahacet.org/";
+ }
+
+ else if (exam[0].includes("CUET")) {
+  eligibility = "Class 12 or equivalent. Subject and programme requirements depend on the university.";
+  age = "Usually no common upper age limit, but university-specific rules may apply.";
+  admission = "Admission based on CUET score and individual university admission criteria.";
+  website = "https://exams.nta.ac.in/CUET-UG/";
+ }
+
+ else if (exam[0].includes("GATE")) {
+  eligibility = "Students in eligible undergraduate programmes or graduates can apply according to GATE rules.";
+  age = "No age limit.";
+  admission = "Admission or recruitment depends on the institute or organisation's criteria and GATE score.";
+  website = "https://gate2026.iitg.ac.in/";
+ }
+
+ else if (exam[0].includes("CAT")) {
+  eligibility = "Bachelor's degree with the required minimum marks as specified in the CAT notification.";
+  age = "No age limit.";
+  admission = "Admission through CAT score, selection rounds and institute-specific criteria.";
+  website = "https://iimcat.ac.in/";
+ }
+
+ else if (exam[0].includes("UPSC")) {
+  eligibility = "Educational qualification and other conditions depend on the UPSC examination.";
+  age = "Age limit depends on the particular examination and category.";
+  admission = "Written examination and further selection stages as applicable.";
+  website = "https://upsc.gov.in/";
+ }
+
+ else if (exam[0].includes("MPSC")) {
+  eligibility = "Graduation and other conditions depend on the MPSC post.";
+  age = "Age limit depends on the post and category.";
+  admission = "Selection may include preliminary examination, main examination and interview.";
+  website = "https://mpsc.gov.in/";
+ }
+
+ else if (exam[0].includes("SSC")) {
+  eligibility = "Qualification depends on the SSC examination and post.";
+  age = "Age limit varies according to the post and category.";
+  admission = "Computer-based examination and further stages as specified in the notification.";
+  website = "https://ssc.gov.in/";
+ }
+
+ else if (exam[0].includes("IBPS")) {
+  eligibility = "Graduation is generally required for PO and Clerk recruitment. Check the post notification.";
+  age = "Age limit varies by post and category.";
+  admission = "Preliminary exam, main exam and other applicable stages.";
+  website = "https://www.ibps.in/";
+ }
+
+ else if (exam[0].includes("SBI")) {
+  eligibility = "Graduation is generally required for PO and Clerk posts.";
+  age = "Age limit varies by post and category.";
+  admission = "Online examinations and further selection stages as applicable.";
+  website = "https://sbi.co.in/web/careers";
+ }
+
+ else if (exam[0].includes("NDA")) {
+  eligibility = "Class 12 qualification. Subject requirements differ for Army and Air Force/Navy wings.";
+  age = "Strict date-of-birth range is given in each UPSC notification.";
+  admission = "Written examination followed by SSB and medical examination.";
+  website = "https://upsc.gov.in/";
+ }
+
+ else if (exam[0].includes("CLAT")) {
+  eligibility = "Class 12 or equivalent for UG and eligible law degree for PG, as per current rules.";
+  age = "No upper age limit under the usual CLAT rules.";
+  admission = "Admission through CLAT rank and participating university counselling.";
+  website = "https://consortiumofnlus.ac.in/";
+ }
+
+ else if (exam[0].includes("NATA")) {
+  eligibility = "Class 12 or equivalent with required subjects and marks as per current rules.";
+  age = "Check current NATA eligibility rules.";
+  admission = "Admission through NATA score and institution-specific counselling.";
+  website = "https://www.nata.in/";
+ }
+
+ else if (exam[0].includes("NIFT")) {
+  eligibility = "Class 12 or equivalent for undergraduate programmes, subject to programme rules.";
+  age = "Age criteria may apply to particular programmes.";
+  admission = "Entrance examination and further selection stages as applicable.";
+  website = "https://www.nift.ac.in/";
+ }
+
+ else if (exam[0].includes("NIMCET")) {
+  eligibility = "Eligible bachelor's degree with required subjects and marks, as specified in the brochure.";
+  age = "Check the current NIMCET brochure.";
+  admission = "Admission through NIMCET rank and counselling.";
+  website = "https://nimcet.admissions.nic.in/";
+ }
+
+ results.innerHTML += `
+ <div class="exam-card">
+  <h3>${exam[0]}</h3>
+
+  <p><strong>Purpose:</strong> ${exam[1]}</p>
+  <p><strong>Conducting Body:</strong> ${exam[2]}</p>
+
+  <hr>
+
+  <p><strong>Eligibility:</strong><br>${eligibility}</p>
+
+  <p><strong>Age Limit:</strong><br>${age}</p>
+
+  <p><strong>Admission Rules:</strong><br>${admission}</p>
+
+  <p><strong>Application Process:</strong><br>${application}</p>
+
+  <p><strong>Official Website:</strong><br>
+  <a href="${website}" target="_blank">Visit Website</a></p>
+
+  <span class="tag">Exam Information</span>
+ </div>
+ `;
+
+});
+
+ results.scrollIntoView({behavior:"smooth"});
+}
+function resetExams() {
+    document.getElementById("course").value = "";
+    document.getElementById("category").value = "all";
+
+    document.getElementById("results").innerHTML =
+        "<h2>Exam Results</h2><p>Select your course and find exams.</p>";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerGuide AI - Recommendations</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
+    margin: 0;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(120deg,#172554,#4935a0);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.profile {
+    background: white;
+    padding: 22px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.profile h2 {
+    color: #4935a0;
+}
+
+.profile p {
+    line-height: 1.7;
+}
+
+.section-title {
+    color: #302477;
+    margin-bottom: 20px;
+}
+
+.career {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+    border-left: 5px solid #583bb7;
+}
+
+.career h3 {
+    color: #2563eb;
+    margin-top: 0;
+}
+
+.career p {
+    line-height: 1.6;
+}
+
+.skills {
+    color: #4935a0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.back:hover {
+    background: #172554;
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Career Recommendations</h1>
+    <p>Discover suitable career paths based on your profile</p>
+</header>
+
+<div class="container">
+
+    <!-- Student Profile -->
+
+    <section class="profile">
+
+        <h2>👤 Student Information</h2>
+
+        <p><b>Name:</b> <span id="name">Loading...</span></p>
+
+        <p><b>Stream:</b> <span id="stream"></span></p>
+
+        <p><b>12th Marks:</b> <span id="marks"></span></p>
+
+        <p><b>Interest:</b> <span id="interest"></span></p>
+
+        <p><b>Preferred Course:</b> <span id="course"></span></p>
+
+    </section>
+
+    <!-- Career Recommendations -->
+
+    <h2 class="section-title">
+        🎯 Recommended Career Options
+    </h2>
+
+    <div id="recommendations"></div>
+
+    <a class="back" href="/dashboard">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+
+const student = JSON.parse(
+    localStorage.getItem("careerStudent") || "null"
+);
+
+const output = document.getElementById("recommendations");
+
+// Student Information
+
+if (!student) {
+
+    document.getElementById("name").textContent = "Not available";
+
+    output.innerHTML =
+        "<div class='empty'>Please complete Student Registration first.</div>";
+
+} else {
+
+    document.getElementById("name").textContent =
+        student.name || "Student";
+
+    document.getElementById("stream").textContent =
+        student.stream || "Not provided";
+
+    document.getElementById("marks").textContent =
+        (student.marks12 || "Not provided") +
+        (student.marks12 ? "%" : "");
+
+    document.getElementById("interest").textContent =
+        student.interest || "Not provided";
+
+    document.getElementById("course").textContent =
+        student.course || "Not provided";
+
+
+    // Career Database
+
+    const careerData = {
+
+        "Computer Science": [
+            ["Software Developer",
+            "Develops software applications and computer programs.",
+            "Python, Java, Problem Solving"],
+
+            ["Data Scientist",
+            "Uses data analysis and machine learning to understand data.",
+            "Python, SQL, Statistics"],
+
+            ["Web Developer",
+            "Creates and maintains websites and web applications.",
+            "HTML, CSS, JavaScript"],
+
+            ["Database Administrator",
+            "Manages and maintains databases.",
+            "SQL, Database Management"]
+        ],
+
+        "Data Science": [
+            ["Data Scientist",
+            "Analyzes large datasets and builds predictive models.",
+            "Python, SQL, Machine Learning"],
+
+            ["Data Analyst",
+            "Studies data and creates meaningful reports.",
+            "Excel, SQL, Power BI"],
+
+            ["Machine Learning Engineer",
+            "Develops machine learning models.",
+            "Python, ML, Statistics"],
+
+            ["Business Intelligence Analyst",
+            "Creates dashboards and business reports.",
+            "Power BI, SQL, Excel"]
+        ],
+
+        "Information Technology": [
+            ["IT Support Specialist",
+            "Helps users solve computer and technical problems.",
+            "Networking, Computer Basics"],
+
+            ["Software Developer",
+            "Builds and maintains software applications.",
+            "Python, Java"],
+
+            ["Cloud Engineer",
+            "Works with cloud computing services.",
+            "Cloud Computing, Networking"],
+
+            ["Cybersecurity Analyst",
+            "Helps protect computer systems and information.",
+            "Networking, Security Basics"]
+        ],
+
+        "Artificial Intelligence": [
+            ["AI Engineer",
+            "Develops applications using artificial intelligence.",
+            "Python, AI, Machine Learning"],
+
+            ["Machine Learning Engineer",
+            "Builds systems that learn from data.",
+            "Python, ML, Mathematics"],
+
+            ["Data Scientist",
+            "Uses data to develop intelligent solutions.",
+            "Python, Statistics, SQL"]
+        ],
+
+        "Machine Learning": [
+            ["Machine Learning Engineer",
+            "Creates and tests machine learning models.",
+            "Python, ML, Mathematics"],
+
+            ["Data Scientist",
+            "Analyzes data and identifies useful patterns.",
+            "Python, Statistics"],
+
+            ["AI Developer",
+            "Builds AI-based applications.",
+            "Python, AI"]
+        ],
+
+        "Cyber Security": [
+            ["Cybersecurity Analyst",
+            "Helps organizations protect their digital systems.",
+            "Networking, Security"],
+
+            ["Security Consultant",
+            "Provides guidance on information security.",
+            "Security Basics, Risk Analysis"],
+
+            ["Network Administrator",
+            "Maintains computer networks.",
+            "Networking, Linux"]
+        ],
+
+        "Engineering": [
+            ["Computer Engineer",
+            "Works with computer hardware and software.",
+            "Programming, Electronics"],
+
+            ["Mechanical Engineer",
+            "Works with machines and mechanical systems.",
+            "CAD, Engineering"],
+
+            ["Civil Engineer",
+            "Works with buildings and infrastructure.",
+            "Design, Construction"]
+        ],
+
+        "Commerce": [
+            ["Accountant",
+            "Maintains financial records.",
+            "Accounting, Excel"],
+
+            ["Financial Analyst",
+            "Studies financial information.",
+            "Finance, Excel"],
+
+            ["Business Analyst",
+            "Studies business data and processes.",
+            "SQL, Communication"]
+        ],
+
+        "Arts / Humanities": [
+            ["Graphic Designer",
+            "Creates creative visual designs.",
+            "Design, Creativity"],
+
+            ["Content Writer",
+            "Creates written content.",
+            "Writing, Communication"],
+
+            ["Journalist",
+            "Researches and reports information.",
+            "Writing, Research"]
+        ]
+
+    };
+
+
+    // Find Matching Career
+
+    const selected = student.interest || "";
+
+    let careers = careerData[selected];
+
+
+    // Default Recommendations
+
+    if (!careers) {
+
+        careers = [
+            ["Career Counsellor",
+            "Explore suitable career paths based on your interests.",
+            "Communication, Career Planning"],
+
+            ["Skill Development",
+            "Build technical and professional skills related to your field.",
+            "Communication, Computer Skills"]
+        ];
+
+    }
+
+
+    // Display Career Cards
+
+    careers.forEach(function(career) {
+
+        const card = document.createElement("div");
+
+        card.className = "career";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = "💼 " + career[0];
+
+        const description = document.createElement("p");
+
+        description.textContent = career[1];
+
+        const skills = document.createElement("p");
+
+        skills.className = "skills";
+
+        skills.textContent = "Required Skills: " + career[2];
+
+        card.appendChild(heading);
+
+        card.appendChild(description);
+
+        card.appendChild(skills);
+
+        output.appendChild(card);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

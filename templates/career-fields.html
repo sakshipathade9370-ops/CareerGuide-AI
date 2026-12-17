@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Career Fields</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f4ff;
+ color:#252747;
+}
+header{
+ background:linear-gradient(135deg,#3524a5,#8055e8);
+ color:white;
+ text-align:center;
+ padding:28px 15px;
+}
+header h1{margin:0 0 10px}
+.container{
+ max-width:1100px;
+ margin:25px auto;
+ padding:15px;
+}
+.panel,.career-card{
+ background:white;
+ padding:18px;
+ border-radius:13px;
+ box-shadow:0 3px 12px #0001;
+}
+.controls{
+ display:grid;
+ grid-template-columns:2fr 1fr;
+ gap:12px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+}
+#count{
+ margin:18px 0;
+ font-weight:bold;
+ color:#4935bd;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:16px;
+}
+.career-card{border-top:5px solid #674bd5}
+.career-card h3{color:#4935bd;margin-top:0}
+.career-card p{font-size:14px;line-height:1.5}
+.tag{
+ display:inline-block;
+ background:#eeeaff;
+ color:#4935bd;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:12px;
+ margin:3px;
+}
+.empty{
+ background:white;
+ padding:20px;
+ text-align:center;
+ border-radius:10px;
+}
+@media(max-width:600px){
+ .controls{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚀 Explore Career Fields</h1>
+<p>Discover Careers, Courses, Skills and Job Opportunities</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+<h2>Find Your Career</h2>
+
+<div class="controls">
+<input type="text" id="search"
+placeholder="Search career, course or skill...">
+
+<select id="category">
+<option value="all">All Categories</option>
+<option value="Technology">Technology</option>
+<option value="Science">Science</option>
+<option value="Medical">Medical & Healthcare</option>
+<option value="Commerce">Commerce & Finance</option>
+<option value="Arts">Arts & Humanities</option>
+<option value="Government">Government Services</option>
+<option value="Engineering">Engineering</option>
+<option value="Design">Design & Creative</option>
+<option value="Business">Business & Management</option>
+<option value="Other">Other Fields</option>
+</select>
+</div>
+
+<div id="count">Loading careers...</div>
+</div>
+
+<div id="careerResults" class="grid"></div>
+
+</div>
+
+<script>
+
+const careers = [
+    {name:"Data Science",cat:"Technology",desc:"Use data and statistics to solve real-world problems.",courses:"B.Sc Data Science, B.Tech, MCA, M.Sc Data Science",skills:"Python, SQL, Statistics, Machine Learning, Power BI",jobs:"Data Scientist, Data Analyst, ML Engineer",scope:"IT companies, banking, healthcare and research."},
+
+{name:"Data Analytics",cat:"Technology",desc:"Analyse data and prepare reports for business decisions.",courses:"B.Sc Data Science, BCA, B.Com, MBA",skills:"Excel, SQL, Python, Power BI, Tableau",jobs:"Data Analyst, Business Analyst, Reporting Analyst",scope:"IT, finance, marketing and consulting."},
+
+{name:"Artificial Intelligence",cat:"Technology",desc:"Develop intelligent systems that perform human-like tasks.",courses:"B.Tech AI, B.Sc CS, B.Sc Data Science, MCA",skills:"Python, Mathematics, ML, Deep Learning",jobs:"AI Engineer, AI Developer, AI Research Assistant",scope:"Technology, robotics, healthcare and automation."},
+
+{name:"Machine Learning",cat:"Technology",desc:"Build computer models that learn patterns from data.",courses:"B.Tech, B.Sc CS, Data Science, M.Sc",skills:"Python, Statistics, Scikit-learn, Mathematics",jobs:"ML Engineer, ML Developer, Data Scientist",scope:"AI companies, finance, healthcare and research."},
+
+{name:"Software Development",cat:"Technology",desc:"Create and maintain software applications.",courses:"BCA, B.Sc CS, B.Tech CS, MCA",skills:"Programming, Java, Python, C++, Problem Solving",jobs:"Software Developer, Programmer, Application Developer",scope:"IT companies, startups and product companies."},
+
+{name:"Web Development",cat:"Technology",desc:"Design and develop websites and web applications.",courses:"BCA, B.Sc CS, B.Tech, Diploma",skills:"HTML, CSS, JavaScript, React, Backend",jobs:"Web Developer, Frontend Developer, Backend Developer",scope:"IT companies, agencies and freelancing."},
+
+{name:"Cyber Security",cat:"Technology",desc:"Protect computer systems and networks from cyber attacks.",courses:"B.Sc CS, BCA, B.Tech Cyber Security, MCA",skills:"Networking, Linux, Python, Security Tools",jobs:"Security Analyst, SOC Analyst, Security Engineer",scope:"IT, banking, government and cybersecurity firms."},
+
+{name:"Cloud Computing",cat:"Technology",desc:"Manage computing services through cloud platforms.",courses:"BCA, B.Sc IT, B.Tech, MCA",skills:"AWS, Azure, Linux, Networking, Cloud Security",jobs:"Cloud Engineer, Cloud Administrator, Cloud Architect",scope:"IT companies and cloud service providers."},
+
+{name:"DevOps",cat:"Technology",desc:"Improve software development and IT operations.",courses:"BCA, B.Sc CS, B.Tech, MCA",skills:"Linux, Git, Docker, CI/CD, Cloud",jobs:"DevOps Engineer, Site Reliability Engineer",scope:"Software companies and technology firms."},
+
+{name:"Database Administration",cat:"Technology",desc:"Manage, secure and maintain databases.",courses:"BCA, B.Sc CS, B.Sc IT, MCA",skills:"SQL, MySQL, Oracle, Database Security",jobs:"Database Administrator, SQL Developer",scope:"IT, banking, hospitals and businesses."},
+
+{name:"Software Testing",cat:"Technology",desc:"Test software to identify errors and improve quality.",courses:"BCA, B.Sc CS, B.Tech, MCA",skills:"Manual Testing, Selenium, SQL, Python",jobs:"Software Tester, QA Engineer, Automation Tester",scope:"IT companies and software firms."},
+
+{name:"UI UX Design",cat:"Design",desc:"Design user-friendly and attractive digital products.",courses:"B.Des, BFA, BCA, Design Courses",skills:"Figma, Wireframing, Prototyping, Creativity",jobs:"UI Designer, UX Designer, Product Designer",scope:"Technology companies and design agencies."},
+
+{name:"Game Development",cat:"Technology",desc:"Create computer, mobile and console games.",courses:"BCA, B.Sc CS, B.Tech, Game Design",skills:"C++, C#, Unity, Unreal Engine, 3D Design",jobs:"Game Developer, Game Designer, Game Tester",scope:"Gaming studios and entertainment companies."},
+
+{name:"Robotics",cat:"Engineering",desc:"Design and develop robots and automated machines.",courses:"B.Tech Robotics, Mechanical, Electronics",skills:"C++, Python, Electronics, Sensors, Automation",jobs:"Robotics Engineer, Automation Engineer",scope:"Manufacturing, research and automation."},
+
+{name:"Computer Networking",cat:"Technology",desc:"Build and maintain computer networks.",courses:"BCA, B.Sc IT, B.Tech, Networking Diploma",skills:"Networking, Linux, Routing, Security",jobs:"Network Engineer, Network Administrator",scope:"IT companies, telecom and data centres."},
+
+{name:"IT Support",cat:"Technology",desc:"Help users solve computer hardware and software problems.",courses:"BCA, B.Sc IT, Diploma in IT",skills:"Troubleshooting, Operating Systems, Networking",jobs:"IT Support Engineer, Technical Support Executive",scope:"Almost every organisation."},
+
+{name:"Physics",cat:"Science",desc:"Study matter, energy and the laws of nature.",courses:"B.Sc Physics, M.Sc Physics, PhD",skills:"Mathematics, Research, Analysis, Experimentation",jobs:"Research Assistant, Lab Technician, Teacher",scope:"Research institutions, education and laboratories."},
+
+{name:"Chemistry",cat:"Science",desc:"Study substances, their properties and chemical reactions.",courses:"B.Sc Chemistry, M.Sc Chemistry, PhD",skills:"Laboratory Skills, Analysis, Research",jobs:"Chemist, Lab Analyst, Research Assistant",scope:"Pharmaceutical, chemical and research industries."},
+
+{name:"Mathematics",cat:"Science",desc:"Apply mathematical concepts to solve problems.",courses:"B.Sc Mathematics, M.Sc Mathematics",skills:"Calculus, Statistics, Logical Thinking, Python",jobs:"Mathematician, Analyst, Teacher",scope:"Education, finance, research and analytics."},
+
+{name:"Biotechnology",cat:"Science",desc:"Use biological systems to develop useful products.",courses:"B.Sc Biotechnology, M.Sc Biotechnology",skills:"Biology, Genetics, Lab Techniques, Research",jobs:"Biotechnologist, Research Assistant, Lab Analyst",scope:"Pharmaceutical, agriculture and research."},
+
+{name:"Microbiology",cat:"Science",desc:"Study microorganisms such as bacteria, fungi and viruses.",courses:"B.Sc Microbiology, M.Sc Microbiology",skills:"Microscopy, Lab Techniques, Research",jobs:"Microbiologist, Lab Technician, Quality Analyst",scope:"Healthcare, food and pharmaceutical industries."},
+
+{name:"Environmental Science",cat:"Science",desc:"Study the environment and environmental problems.",courses:"B.Sc Environmental Science, M.Sc",skills:"Research, Data Analysis, Ecology, Field Work",jobs:"Environmental Scientist, Research Assistant",scope:"Government, NGOs and environmental organisations."},
+
+{name:"Forensic Science",cat:"Science",desc:"Use scientific methods to examine crime-related evidence.",courses:"B.Sc Forensic Science, M.Sc Forensic Science",skills:"Observation, Chemistry, Biology, Investigation",jobs:"Forensic Analyst, Lab Assistant, Researcher",scope:"Forensic laboratories and investigation agencies."},
+{name:"Medical Doctor",cat:"Medical",desc:"Diagnose illnesses and provide medical treatment.",courses:"MBBS, MD, MS",skills:"Medical Knowledge, Communication, Diagnosis",jobs:"Doctor, Medical Officer, Specialist",scope:"Hospitals, clinics and healthcare centres."},
+
+{name:"Dentistry",cat:"Medical",desc:"Focus on oral health, teeth and dental treatment.",courses:"BDS, MDS",skills:"Dental Procedures, Patient Care, Diagnosis",jobs:"Dentist, Dental Surgeon",scope:"Dental hospitals and private clinics."},
+
+{name:"Pharmacy",cat:"Medical",desc:"Study medicines, their preparation, uses and safety.",courses:"D.Pharm, B.Pharm, M.Pharm",skills:"Pharmacology, Chemistry, Patient Counselling",jobs:"Pharmacist, Drug Inspector, Medical Representative",scope:"Hospitals, pharmacies and pharmaceutical companies."},
+
+{name:"Nursing",cat:"Medical",desc:"Provide patient care and support medical professionals.",courses:"ANM, GNM, B.Sc Nursing, M.Sc Nursing",skills:"Patient Care, Communication, Medical Knowledge",jobs:"Staff Nurse, Nursing Officer, Nurse Educator",scope:"Hospitals, clinics and healthcare centres."},
+
+{name:"Physiotherapy",cat:"Medical",desc:"Help patients improve movement and recover from injuries.",courses:"BPT, MPT",skills:"Anatomy, Exercise Therapy, Patient Care",jobs:"Physiotherapist, Rehabilitation Specialist",scope:"Hospitals, sports centres and clinics."},
+
+{name:"Medical Laboratory Technology",cat:"Medical",desc:"Perform laboratory tests to help diagnose diseases.",courses:"DMLT, B.Sc MLT, M.Sc MLT",skills:"Lab Testing, Biology, Sample Analysis",jobs:"Lab Technician, Lab Technologist",scope:"Hospitals and diagnostic laboratories."},
+
+{name:"Nutrition and Dietetics",cat:"Medical",desc:"Guide people about healthy food and balanced nutrition.",courses:"B.Sc Nutrition, B.Sc Dietetics, M.Sc",skills:"Nutrition Science, Communication, Diet Planning",jobs:"Dietitian, Nutritionist, Health Consultant",scope:"Hospitals, wellness centres and fitness industry."},
+
+{name:"Commerce",cat:"Commerce",desc:"Study business, trade, accounting and financial activities.",courses:"B.Com, M.Com",skills:"Accounting, Excel, Business Knowledge",jobs:"Account Assistant, Accountant, Finance Executive",scope:"Companies, banks and financial organisations."},
+
+{name:"Chartered Accountancy",cat:"Commerce",desc:"Provide accounting, auditing, taxation and financial services.",courses:"CA Foundation, CA Intermediate, CA Final",skills:"Accounting, Taxation, Auditing, Analysis",jobs:"Chartered Accountant, Auditor, Tax Consultant",scope:"Accounting firms and corporate finance."},
+
+{name:"Company Secretary",cat:"Commerce",desc:"Manage corporate legal compliance and company governance.",courses:"CSEET, CS Executive, CS Professional",skills:"Company Law, Communication, Compliance",jobs:"Company Secretary, Compliance Officer",scope:"Corporate organisations and legal firms."},
+
+{name:"Banking",cat:"Commerce",desc:"Work in financial institutions and provide banking services.",courses:"B.Com, BBA, Economics, Banking Courses",skills:"Finance, Mathematics, Communication, Excel",jobs:"Bank Clerk, Bank PO, Relationship Manager",scope:"Public and private sector banks."},
+
+{name:"Financial Analysis",cat:"Commerce",desc:"Analyse financial information for business decisions.",courses:"B.Com, BBA Finance, MBA Finance, CFA",skills:"Excel, Financial Modelling, Accounting",jobs:"Financial Analyst, Investment Analyst",scope:"Banks, investment firms and companies."},
+
+{name:"Human Resource Management",cat:"Business",desc:"Manage recruitment and employee relations.",courses:"BBA HR, MBA HR, B.Com",skills:"Communication, Recruitment, Management",jobs:"HR Executive, Recruiter, HR Manager",scope:"Companies and organisations."},
+
+{name:"Marketing",cat:"Business",desc:"Promote products and services and understand customer needs.",courses:"BBA, MBA Marketing, B.Com",skills:"Communication, Market Research, Creativity",jobs:"Marketing Executive, Brand Manager",scope:"Companies, agencies and startups."},
+
+{name:"Digital Marketing",cat:"Business",desc:"Promote brands through online platforms.",courses:"BBA, B.Com, Digital Marketing Certification",skills:"SEO, Social Media, Google Ads, Content",jobs:"SEO Executive, Digital Marketer, Social Media Manager",scope:"Agencies, businesses and freelancing."},
+
+{name:"Entrepreneurship",cat:"Business",desc:"Build and manage a new business or startup.",courses:"BBA, MBA, Entrepreneurship Programmes",skills:"Leadership, Finance, Planning, Communication",jobs:"Founder, Business Owner, Startup Consultant",scope:"Startups and independent businesses."},
+
+{name:"Economics",cat:"Commerce",desc:"Study markets, money, resources and economic systems.",courses:"BA Economics, B.Sc Economics, MA Economics",skills:"Statistics, Research, Data Analysis",jobs:"Economist, Economic Analyst, Researcher",scope:"Government, banking and research."},
+
+{name:"Law",cat:"Arts",desc:"Study legal systems, rights, rules and justice.",courses:"LLB, BA LLB, BBA LLB, LLM",skills:"Legal Research, Argument, Communication",jobs:"Lawyer, Legal Advisor, Advocate",scope:"Courts, law firms and companies."},
+
+{name:"Civil Services",cat:"Government",desc:"Serve in government administration through competitive examinations.",courses:"Any recognised graduation degree; UPSC preparation",skills:"General Knowledge, Current Affairs, Communication",jobs:"IAS, IPS, IFS and other services",scope:"Central and state government administration."},
+
+{name:"MPSC Services",cat:"Government",desc:"Join Maharashtra government services through state examinations.",courses:"Graduation in a recognised discipline",skills:"Current Affairs, General Studies, Reasoning",jobs:"Deputy Collector, Tahsildar and other posts",scope:"Maharashtra government departments."},
+
+{name:"Police Services",cat:"Government",desc:"Maintain law and order and protect public safety.",courses:"Graduation or required qualification for the post",skills:"Fitness, Discipline, Reasoning, Communication",jobs:"Police Constable, PSI, Police Officer",scope:"State and central police departments."},
+
+{name:"Defence Services",cat:"Government",desc:"Serve the country in the Army, Navy or Air Force.",courses:"NDA, CDS, AFCAT and other eligible entry routes",skills:"Fitness, Leadership, Discipline, Teamwork",jobs:"Army Officer, Navy Officer, Air Force Officer",scope:"Indian Armed Forces."},
+
+{name:"Teaching",cat:"Arts",desc:"Educate students and support academic development.",courses:"B.Ed, D.El.Ed, BA, B.Sc, M.Ed",skills:"Communication, Subject Knowledge, Patience",jobs:"School Teacher, Lecturer, Professor",scope:"Schools, colleges and educational institutions."},
+
+{name:"Psychology",cat:"Arts",desc:"Study human behaviour, emotions and mental processes.",courses:"BA Psychology, B.Sc Psychology, MA Psychology",skills:"Observation, Research, Communication",jobs:"Psychology Assistant, Counsellor with required qualifications",scope:"Education, research and mental health services."},
+
+{name:"Journalism",cat:"Arts",desc:"Collect, verify and communicate news and information.",courses:"BA Journalism, BJMC, MA Journalism",skills:"Writing, Research, Communication, Editing",jobs:"Reporter, Journalist, News Editor",scope:"News channels, newspapers and digital media."},
+
+{name:"Content Writing",cat:"Arts",desc:"Create written content for websites and publications.",courses:"Any graduation, English, Journalism, Communication",skills:"Writing, Research, Editing, SEO",jobs:"Content Writer, Copywriter, Editor",scope:"Media, marketing and freelancing."},
+
+{name:"Graphic Design",cat:"Design",desc:"Create visual content for brands and communication.",courses:"B.Des, BFA, Graphic Design Courses",skills:"Photoshop, Illustrator, Canva, Creativity",jobs:"Graphic Designer, Visual Designer",scope:"Advertising, media and design studios."},
+
+{name:"Fashion Design",cat:"Design",desc:"Design clothing, accessories and fashion collections.",courses:"B.Des Fashion, Diploma in Fashion Design",skills:"Creativity, Sketching, Fabric Knowledge",jobs:"Fashion Designer, Stylist, Fashion Illustrator",scope:"Fashion brands and garment industry."},
+
+{name:"Interior Design",cat:"Design",desc:"Plan and design useful and attractive indoor spaces.",courses:"B.Des Interior, B.Sc Interior Design, Diploma",skills:"AutoCAD, 3D Design, Space Planning",jobs:"Interior Designer, Space Planner",scope:"Architecture firms and design studios."},
+
+{name:"Architecture",cat:"Engineering",desc:"Design buildings and plan functional spaces.",courses:"B.Arch, M.Arch",skills:"Drawing, Design, Mathematics, CAD",jobs:"Architect, Urban Designer, Planning Assistant",scope:"Construction and architecture firms."},
+
+{name:"Civil Engineering",cat:"Engineering",desc:"Design, construct and maintain infrastructure.",courses:"Diploma Civil, B.E Civil, B.Tech Civil",skills:"AutoCAD, Surveying, Structural Design",jobs:"Civil Engineer, Site Engineer, Planning Engineer",scope:"Construction and infrastructure projects."},
+
+{name:"Mechanical Engineering",cat:"Engineering",desc:"Design and develop machines and mechanical systems.",courses:"Diploma Mechanical, B.E, B.Tech",skills:"CAD, Thermodynamics, Manufacturing",jobs:"Mechanical Engineer, Design Engineer",scope:"Manufacturing, automobile and energy industries."},
+
+{name:"Electrical Engineering",cat:"Engineering",desc:"Work with electrical systems and power equipment.",courses:"Diploma Electrical, B.E, B.Tech",skills:"Circuit Design, Electrical Machines, Safety",jobs:"Electrical Engineer, Maintenance Engineer",scope:"Power, manufacturing and infrastructure."},
+
+{name:"Electronics Engineering",cat:"Engineering",desc:"Design electronic devices and communication systems.",courses:"Diploma Electronics, B.E, B.Tech",skills:"Circuit Design, Embedded Systems, Testing",jobs:"Electronics Engineer, Embedded Engineer",scope:"Telecom, electronics and manufacturing."},
+{name:"Agriculture",cat:"Science",desc:"Study crop production, soil, farming and agricultural technology.",courses:"B.Sc Agriculture, M.Sc Agriculture",skills:"Crop Science, Soil Science, Research",jobs:"Agriculture Officer, Agronomist, Farm Manager",scope:"Agriculture companies and government departments."},
+
+{name:"Horticulture",cat:"Science",desc:"Study fruits, vegetables, flowers and garden management.",courses:"B.Sc Horticulture, M.Sc Horticulture",skills:"Plant Science, Cultivation, Research",jobs:"Horticulture Officer, Nursery Manager",scope:"Agriculture and landscaping businesses."},
+
+{name:"Veterinary Science",cat:"Medical",desc:"Provide healthcare and treatment to animals.",courses:"B.V.Sc and AH, MVSc",skills:"Animal Care, Biology, Diagnosis",jobs:"Veterinary Doctor, Animal Health Officer",scope:"Animal hospitals, farms and government services."},
+
+{name:"Hotel Management",cat:"Other",desc:"Manage hotel operations, food services and guest experiences.",courses:"BHM, B.Sc Hospitality, Diploma",skills:"Communication, Customer Service, Management",jobs:"Hotel Manager, Front Office Executive, Chef",scope:"Hotels, resorts and hospitality companies."},
+
+{name:"Tourism Management",cat:"Other",desc:"Plan and manage travel and tourism services.",courses:"BBA Tourism, BA Tourism, Travel Courses",skills:"Communication, Planning, Customer Service",jobs:"Travel Consultant, Tour Manager",scope:"Travel agencies and tourism organisations."},
+
+{name:"Aviation",cat:"Other",desc:"Work in airline operations and airport services.",courses:"Aviation Management, BBA Aviation, relevant licences",skills:"Communication, Safety, Customer Service",jobs:"Airport Operations Executive, Cabin Crew, Aviation Manager",scope:"Airlines and airport companies."},
+
+{name:"Sports Management",cat:"Other",desc:"Manage sports teams, events and sports organisations.",courses:"BBA Sports Management, Sports Courses",skills:"Management, Communication, Planning",jobs:"Sports Manager, Event Coordinator",scope:"Sports clubs and event organisations."},
+
+{name:"Social Work",cat:"Arts",desc:"Support communities and help solve social problems.",courses:"BSW, MSW",skills:"Empathy, Communication, Community Research",jobs:"Social Worker, Project Coordinator",scope:"NGOs, hospitals and social organisations."},
+
+{name:"Library Science",cat:"Arts",desc:"Organise information resources and manage libraries.",courses:"B.Lib, M.Lib, Library Science",skills:"Cataloguing, Research, Digital Libraries",jobs:"Librarian, Library Assistant",scope:"Schools, colleges and research institutions."},
+
+{name:"Translation and Languages",cat:"Arts",desc:"Translate communication between different languages.",courses:"BA Languages, MA Languages, Translation Courses",skills:"Language Proficiency, Writing, Interpretation",jobs:"Translator, Interpreter, Language Specialist",scope:"Media, companies and international organisations."},
+
+{name:"Animation",cat:"Design",desc:"Create animated visuals for films, games and digital media.",courses:"B.Des Animation, Diploma in Animation",skills:"2D/3D Design, Blender, Creativity",jobs:"Animator, 3D Artist, Motion Designer",scope:"Film, gaming and advertising."},
+
+{name:"Photography",cat:"Design",desc:"Capture and edit images for creative and professional purposes.",courses:"Photography Courses, Visual Arts",skills:"Camera Handling, Editing, Composition",jobs:"Photographer, Photo Editor",scope:"Media, events and freelance work."},
+
+{name:"Public Health",cat:"Medical",desc:"Improve health outcomes through research and community programmes.",courses:"BPH, MPH, Health Science",skills:"Research, Statistics, Communication",jobs:"Public Health Assistant, Programme Coordinator",scope:"Hospitals, NGOs and government health programmes."},
+
+{name:"Insurance",cat:"Commerce",desc:"Assess risks and provide financial protection.",courses:"B.Com, BBA, Finance, Insurance Courses",skills:"Finance, Communication, Risk Analysis",jobs:"Insurance Advisor, Claims Analyst, Underwriter",scope:"Insurance companies and financial services."},
+
+{name:"Logistics and Supply Chain",cat:"Business",desc:"Manage the movement, storage and delivery of goods.",courses:"BBA Logistics, MBA Supply Chain, Diploma",skills:"Planning, Excel, Communication, Analysis",jobs:"Logistics Executive, Supply Chain Analyst",scope:"Manufacturing, retail and transport companies."},
+
+{name:"Event Management",cat:"Business",desc:"Plan and organise conferences, festivals and special events.",courses:"BBA Event Management, Event Courses",skills:"Planning, Budgeting, Communication",jobs:"Event Manager, Event Coordinator",scope:"Event companies and entertainment industry."},
+
+{name:"E-commerce",cat:"Business",desc:"Manage online stores and digital sales.",courses:"BBA, B.Com, Digital Business Courses",skills:"Digital Marketing, Sales, Analytics",jobs:"E-commerce Executive, Marketplace Manager",scope:"Online retail and business platforms."},
+
+{name:"Research and Development",cat:"Science",desc:"Conduct research to discover knowledge and develop products.",courses:"B.Sc, M.Sc, M.Tech, PhD in relevant subject",skills:"Research, Analysis, Experimentation",jobs:"Research Assistant, R&D Associate, Scientist with required qualifications",scope:"Universities, laboratories and industries."},
+
+{name:"Cloud Security",cat:"Technology",desc:"Protect cloud platforms, applications and stored data.",courses:"BCA, B.Sc IT, B.Tech, Cyber Security",skills:"AWS, Azure, Networking, Security",jobs:"Cloud Security Analyst, Security Engineer",scope:"IT companies and cloud service providers."}
+
+];
+
+function showCareers(){
+
+ const search = document.getElementById("search").value.toLowerCase().trim();
+ const category = document.getElementById("category").value;
+ const results = document.getElementById("careerResults");
+
+ const filtered = careers.filter(function(c){
+
+   const content = (
+     c.name+" "+c.desc+" "+c.courses+" "+
+     c.skills+" "+c.jobs+" "+c.cat
+   ).toLowerCase();
+
+   const searchMatch = content.includes(search);
+   const categoryMatch =
+     category === "all" || c.cat === category;
+
+   return searchMatch && categoryMatch;
+
+ });
+
+ document.getElementById("count").textContent =
+ "Showing " + filtered.length +
+ " career fields out of " + careers.length;
+
+ if(filtered.length === 0){
+   results.innerHTML =
+   '<div class="empty">No career found. Try another search.</div>';
+   return;
+ }
+
+ let html = "";
+
+ filtered.forEach(function(c){
+
+   html += `
+   <div class="career-card">
+     <h3>${c.name}</h3>
+     <span class="tag">${c.cat}</span>
+     <p><strong>About:</strong> ${c.desc}</p>
+     <p><strong>Courses:</strong> ${c.courses}</p>
+     <p><strong>Skills:</strong> ${c.skills}</p>
+     <p><strong>Job Opportunities:</strong> ${c.jobs}</p>
+     <p><strong>Career Scope:</strong> ${c.scope}</p>
+   </div>
+   `;
+
+ });
+
+ results.innerHTML = html;
+}
+
+document.getElementById("search")
+.addEventListener("input",showCareers);
+
+document.getElementById("category")
+.addEventListener("change",showCareers);
+
+showCareers();
+
+</script>
+<script>
+let activity = JSON.parse(
+    localStorage.getItem("careerGuideActivity") || "[]"
+);
+
+activity.unshift(
+    "Career Fields - " + new Date().toLocaleString()
+);
+
+activity = activity.slice(0, 10);
+
+localStorage.setItem(
+    "careerGuideActivity",
+    JSON.stringify(activity)
+);
+</script>
+</body>
+</html>

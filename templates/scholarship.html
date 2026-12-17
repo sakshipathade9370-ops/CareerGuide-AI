@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Finder</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f4ff;
+ color:#252747;
+}
+header{
+ background:linear-gradient(135deg,#3524a5,#8055e8);
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+header h1{margin:0 0 10px}
+.container{
+ max-width:950px;
+ margin:25px auto;
+ padding:15px;
+}
+.panel{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0001;
+}
+label{
+ display:block;
+ margin:15px 0 7px;
+ font-weight:bold;
+}
+select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+}
+button{
+ width:100%;
+ margin-top:20px;
+ padding:14px;
+ border:0;
+ border-radius:8px;
+ background:#4935bd;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#30218d}
+#results{margin-top:22px}
+.card{
+ background:white;
+ padding:18px;
+ margin-bottom:15px;
+ border-radius:12px;
+ border-left:5px solid #6046d8;
+ box-shadow:0 3px 10px #0001;
+}
+.card h3{color:#4935bd;margin-top:0}
+.card p{line-height:1.5}
+.card a{
+ display:inline-block;
+ margin-top:8px;
+ color:#4935bd;
+ font-weight:bold;
+}
+.note{
+ background:#fff5d9;
+ padding:12px;
+ border-radius:8px;
+ margin-top:15px;
+ font-size:13px;
+}
+.empty{
+ background:white;
+ padding:20px;
+ border-radius:10px;
+ text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 Scholarship Finder</h1>
+<p>Find Government and Private Scholarships</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+
+<h2>Find Scholarships for Your Course</h2>
+
+<label for="course">Select Your Course</label>
+
+<select id="course">
+<option value="">-- Select Course --</option>
+
+<optgroup label="Computer and Technology">
+<option value="computer">B.Sc Computer Science</option>
+<option value="computer">B.Sc Data Science</option>
+<option value="computer">BCA</option>
+<option value="computer">MCA</option>
+<option value="computer">B.Tech Computer Science</option>
+<option value="computer">B.Sc IT</option>
+<option value="computer">Artificial Intelligence</option>
+<option value="computer">Cyber Security</option>
+<option value="computer">Data Analytics</option>
+<option value="computer">B.Tech IT</option>
+</optgroup>
+
+<optgroup label="Engineering">
+<option value="engineering">Mechanical Engineering</option>
+<option value="engineering">Civil Engineering</option>
+<option value="engineering">Electrical Engineering</option>
+<option value="engineering">Electronics Engineering</option>
+<option value="engineering">Chemical Engineering</option>
+<option value="engineering">Automobile Engineering</option>
+<option value="engineering">B.Tech Engineering</option>
+<option value="engineering">Diploma Engineering</option>
+</optgroup>
+
+<optgroup label="Science">
+<option value="science">B.Sc Physics</option>
+<option value="science">B.Sc Chemistry</option>
+<option value="science">B.Sc Mathematics</option>
+<option value="science">B.Sc Biology</option>
+<option value="science">Biotechnology</option>
+<option value="science">Microbiology</option>
+<option value="science">Environmental Science</option>
+<option value="science">M.Sc Science</option>
+</optgroup>
+
+<optgroup label="Medical and Healthcare">
+<option value="medical">MBBS</option>
+<option value="medical">BDS</option>
+<option value="medical">BAMS</option>
+<option value="medical">BHMS</option>
+<option value="medical">B.Pharmacy</option>
+<option value="medical">Nursing</option>
+<option value="medical">Physiotherapy</option>
+<option value="medical">Medical Lab Technology</option>
+<option value="medical">Nutrition and Dietetics</option>
+</optgroup>
+
+<optgroup label="Commerce and Management">
+<option value="commerce">B.Com</option>
+<option value="commerce">M.Com</option>
+<option value="commerce">BBA</option>
+<option value="commerce">MBA</option>
+<option value="commerce">CA</option>
+<option value="commerce">Company Secretary</option>
+<option value="commerce">Banking and Finance</option>
+<option value="commerce">Economics</option>
+</optgroup>
+
+<optgroup label="Arts and Humanities">
+<option value="arts">BA</option>
+<option value="arts">MA</option>
+<option value="arts">Political Science</option>
+<option value="arts">History</option>
+<option value="arts">Psychology</option>
+<option value="arts">Sociology</option>
+<option value="arts">English Literature</option>
+<option value="arts">Social Work</option>
+</optgroup>
+
+<optgroup label="Law and Design">
+<option value="law">LLB</option>
+<option value="law">BA LLB</option>
+<option value="law">LLM</option>
+<option value="design">Fashion Design</option>
+<option value="design">Interior Design</option>
+<option value="design">Graphic Design</option>
+<option value="design">Animation</option>
+</optgroup>
+
+<optgroup label="Agriculture and Other">
+<option value="agriculture">B.Sc Agriculture</option>
+<option value="agriculture">Horticulture</option>
+<option value="agriculture">Veterinary Science</option>
+<option value="agriculture">Forestry</option>
+<option value="other">Hotel Management</option>
+<option value="other">Education / B.Ed</option>
+<option value="other">Journalism and Mass Communication</option>
+<option value="other">Aviation</option>
+<option value="other">Other Courses</option>
+</optgroup>
+
+</select>
+
+<label for="type">Scholarship Type</label>
+
+<select id="type">
+<option value="all">All Scholarships</option>
+<option value="government">Government Scholarships</option>
+<option value="private">Private Scholarships</option>
+</select>
+
+<button type="button" id="findBtn">Find Scholarships</button>
+
+<div class="note">
+<strong>Note:</strong> Scholarship eligibility, income limits, benefits and application dates may change. Check the official website before applying.
+</div>
+
+</div>
+
+<div id="results"></div>
+
+</div>
+
+<script>
+
+const scholarships = [
+
+{
+name:"National Scholarship Portal (NSP) Schemes",
+type:"government",
+groups:["all"],
+eligibility:"Eligibility depends on the particular central or state scheme, category, income and course.",
+benefit:"Financial assistance as per the selected scheme.",
+documents:"Aadhaar, income certificate, marksheet, bank details and other required documents.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"PM-USP Central Sector Scholarship",
+type:"government",
+groups:["all"],
+eligibility:"Meritorious Class 12 students admitted to eligible regular undergraduate courses, subject to income and other scheme conditions.",
+benefit:"Scholarship amount as per current government guidelines.",
+documents:"Class 12 marksheet, income certificate, bank details and admission proof.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"MahaDBT Post Matric Scholarship",
+type:"government",
+groups:["all"],
+eligibility:"Eligible Maharashtra students belonging to notified categories, subject to scheme conditions.",
+benefit:"Tuition fees, examination fees or maintenance allowance as per scheme.",
+documents:"Caste certificate, income certificate, domicile, marksheet and admission receipt.",
+website:"https://mahadbt.maharashtra.gov.in/"
+},
+
+{
+name:"Rajarshi Chhatrapati Shahu Maharaj Scholarship",
+type:"government",
+groups:["all"],
+eligibility:"Eligible Maharashtra students under the applicable fee reimbursement scheme.",
+benefit:"Eligible tuition and examination fee support as per rules.",
+documents:"Income certificate, domicile, admission proof and marksheet.",
+website:"https://mahadbt.maharashtra.gov.in/"
+},
+
+{
+name:"Post Matric Scholarship for SC Students",
+type:"government",
+groups:["all"],
+eligibility:"SC category students studying in eligible post-matric courses, subject to income and other conditions.",
+benefit:"Scholarship and allowances as per government rules.",
+documents:"Caste certificate, income certificate, marksheet and bank details.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"Post Matric Scholarship for ST Students",
+type:"government",
+groups:["all"],
+eligibility:"ST category students enrolled in eligible post-matric courses.",
+benefit:"Financial assistance as per scheme rules.",
+documents:"ST certificate, income certificate, marksheet and bank details.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"PM YASASVI Scholarship",
+type:"government",
+groups:["all"],
+eligibility:"Eligible OBC, EBC and DNT students studying in notified institutions and courses.",
+benefit:"Support as per the applicable PM YASASVI scheme.",
+documents:"Category certificate, income certificate, marksheet and admission proof.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"Top Class Education Scheme for SC Students",
+type:"government",
+groups:["all"],
+eligibility:"Eligible SC students admitted to notified institutions.",
+benefit:"Financial support as per scheme guidelines.",
+documents:"Caste certificate, income certificate, marksheet and admission proof.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"National Scholarship for Students with Disabilities",
+type:"government",
+groups:["all"],
+eligibility:"Students with benchmark disabilities studying in eligible courses, subject to scheme conditions.",
+benefit:"Scholarship assistance as per government guidelines.",
+documents:"Disability certificate, income certificate, marksheet and admission proof.",
+website:"https://scholarships.gov.in/"
+},
+
+{
+name:"AICTE Pragati Scholarship",
+type:"government",
+groups:["engineering","computer"],
+eligibility:"Eligible girl students admitted to approved AICTE technical diploma or degree courses.",
+benefit:"Financial assistance as per current AICTE guidelines.",
+documents:"Admission proof, income certificate, marksheet and required documents.",
+website:"https://www.aicte-india.org/"
+},
+
+{
+name:"AICTE Saksham Scholarship",
+type:"government",
+groups:["engineering","computer"],
+eligibility:"Eligible students with disabilities admitted to approved AICTE technical courses.",
+benefit:"Financial assistance as per current AICTE guidelines.",
+documents:"Disability certificate, admission proof, income certificate and marksheet.",
+website:"https://www.aicte-india.org/"
+},
+
+{
+name:"AICTE Swanath Scholarship",
+type:"government",
+groups:["engineering","computer"],
+eligibility:"Eligible students from specified vulnerable categories studying in AICTE-approved institutions.",
+benefit:"Financial assistance as per scheme rules.",
+documents:"Relevant supporting certificate, income proof, admission proof and marksheet.",
+website:"https://www.aicte-india.org/"
+},
+
+{
+name:"ICAR National Talent Scholarship",
+type:"government",
+groups:["agriculture"],
+eligibility:"Eligible students admitted to participating agricultural universities and programmes.",
+benefit:"Scholarship as per ICAR rules.",
+documents:"Admission proof, marksheet and other required documents.",
+website:"https://icar.org.in/"
+},
+
+{
+name:"Reliance Foundation Undergraduate Scholarship",
+type:"private",
+groups:["all"],
+eligibility:"First-year undergraduate students from any stream who meet the current academic, income and selection requirements.",
+benefit:"Up to ₹2,00,000 over the duration of the degree, subject to selection and programme rules.",
+documents:"Class 12 marksheet, income proof, admission proof and identity documents.",
+website:"https://www.reliancefoundation.org/"
+},
+
+{
+name:"HDFC Bank Parivartan ECSS Scholarship",
+type:"private",
+groups:["all"],
+eligibility:"School, diploma, undergraduate and postgraduate students facing financial difficulties, subject to marks and income conditions.",
+benefit:"Financial assistance according to course and current programme rules.",
+documents:"Previous marksheet, income proof, admission proof and bank details.",
+website:"https://www.hdfcbank.com/"
+},
+
+{
+name:"SBI Foundation Asha Scholarship",
+type:"private",
+groups:["all"],
+eligibility:"Eligible school and college students meeting the current academic, income and category requirements.",
+benefit:"Scholarship support as per the current programme.",
+documents:"Marksheets, income proof, admission proof and identity documents.",
+website:"https://www.sbifoundation.in/"
+},
+
+{
+name:"Foundation For Excellence Scholarship",
+type:"private",
+groups:["engineering","computer","medical"],
+eligibility:"Eligible students admitted to specified professional degree courses, subject to academic and family income criteria.",
+benefit:"Financial assistance as per foundation guidelines.",
+documents:"Admission proof, marksheet, income certificate and other documents.",
+website:"https://ffe.org/"
+},
+
+{
+name:"Kotak Kanya Scholarship",
+type:"private",
+groups:["engineering","computer","science","medical","commerce","arts","law","design"],
+eligibility:"Eligible girl students admitted to specified professional undergraduate courses, subject to marks and family income criteria.",
+benefit:"Financial assistance as per current programme rules.",
+documents:"Class 12 marksheet, income proof, admission proof and identity documents.",
+website:"https://www.kotakeducation.org/"
+},
+
+{
+name:"Tata Capital Pankh Scholarship",
+type:"private",
+groups:["all"],
+eligibility:"Eligible students studying in recognised institutions, subject to course, marks and family income criteria.",
+benefit:"Financial assistance as per current programme rules.",
+documents:"Marksheets, income proof, admission proof and bank details.",
+website:"https://www.tatacapital.com/"
+},
+
+{
+name:"Sitaram Jindal Foundation Scholarship",
+type:"private",
+groups:["all"],
+eligibility:"Eligible students from different courses, subject to course-specific marks and family income criteria.",
+benefit:"Monthly scholarship support as per foundation rules.",
+documents:"Marksheets, income certificate, admission proof and other required documents.",
+website:"https://www.sitaramjindalfoundation.org/"
+}
+
+];
+
+document.getElementById("findBtn").addEventListener("click", function(){
+
+ const course = document.getElementById("course").value;
+ const type = document.getElementById("type").value;
+ const results = document.getElementById("results");
+
+ results.innerHTML = "";
+
+ if(course === ""){
+   results.innerHTML = '<div class="empty">Please select your course first.</div>';
+   return;
+ }
+
+ const filtered = scholarships.filter(function(s){
+
+   const courseMatch =
+     s.groups.includes("all") ||
+     s.groups.includes(course);
+
+   const typeMatch =
+     type === "all" ||
+     s.type === type;
+
+   return courseMatch && typeMatch;
+
+ });
+
+ if(filtered.length === 0){
+   results.innerHTML = '<div class="empty">No scholarships found for this selection.</div>';
+   return;
+ }
+
+ let html = "<h2>Available Scholarships (" + filtered.length + ")</h2>";
+
+ filtered.forEach(function(s){
+
+   html += `
+   <div class="card">
+     <h3>${s.name}</h3>
+     <p><strong>Type:</strong> ${s.type.toUpperCase()}</p>
+     <p><strong>Eligibility:</strong> ${s.eligibility}</p>
+     <p><strong>Benefits:</strong> ${s.benefit}</p>
+     <p><strong>Documents:</strong> ${s.documents}</p>
+     <a href="${s.website}" target="_blank" rel="noopener">Visit Official Website ↗</a>
+   </div>
+   `;
+
+ });
+
+ results.innerHTML = html;
+
+ results.scrollIntoView({behavior:"smooth",block:"start"});
+
+});
+
+</script>
+
+</body>
+</html>

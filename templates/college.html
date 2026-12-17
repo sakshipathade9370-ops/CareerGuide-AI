@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI College Finder - CareerGuide AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial}
+header{
+ background:linear-gradient(120deg,#172554,#2563eb);
+ color:white;text-align:center;padding:30px 12px
+}
+.container{max-width:1100px;margin:25px auto;padding:12px}
+.panel{
+ background:white;padding:22px;border-radius:14px;
+ margin-bottom:20px;box-shadow:0 3px 12px #0001
+}
+h2{color:#2563eb}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px
+}
+label{display:block;font-weight:bold;margin:10px 0 7px}
+input,select{
+ width:100%;padding:12px;border:1px solid #cbd5e1;
+ border-radius:8px;background:white;font-size:15px
+}
+button{
+ background:#2563eb;color:white;border:0;padding:13px 22px;
+ border-radius:8px;margin-top:18px;cursor:pointer;font-weight:bold
+}
+button:hover{background:#1d4ed8}
+.results{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+ gap:15px
+}
+.card{
+ background:white;padding:18px;border:1px solid #dbeafe;
+ border-radius:12px;box-shadow:0 3px 10px #0001
+}
+.card h3{color:#1d4ed8}
+.card p{font-size:14px;line-height:1.5}
+.card a{color:#2563eb;font-weight:bold}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat{
+ background:#dbeafe;padding:15px;border-radius:10px;
+ flex:1;text-align:center;min-width:120px
+}
+.stat strong{display:block;font-size:24px;color:#1d4ed8}
+.note{color:#64748b;font-size:13px;line-height:1.6}
+#message{color:#b45309;font-weight:bold}
+footer{background:#172554;color:white;text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 AI College Finder</h1>
+<p>Find Your Best College After 12th</p>
+<p>12 Career Fields | 100+ Courses | All India</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+<h2>Student Information</h2>
+
+<div class="grid">
+
+<div>
+<label>Student Name</label>
+<input id="name" placeholder="Enter your name">
+</div>
+
+<div>
+<label>12th Marks (%)</label>
+<input id="marks" type="number" min="0" max="100"
+placeholder="Example: 85">
+</div>
+
+<div>
+<label>12th Stream</label>
+<select id="stream">
+<option value="">Select Stream</option>
+<option>Science</option>
+<option>Commerce</option>
+<option>Arts</option>
+<option>Any Stream</option>
+</select>
+</div>
+
+<div>
+<label>Category</label>
+<select id="category">
+<option>Open</option>
+<option>OBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>EWS</option>
+</select>
+</div>
+
+<div>
+<label>Select Career Field</label>
+<select id="field" onchange="loadCourses()">
+<option value="">Select Career Field</option>
+</select>
+</div>
+
+<div>
+<label>Select Course</label>
+<select id="course">
+<option value="">Select Career Field First</option>
+</select>
+</div>
+
+<div>
+<label>Preferred State</label>
+<select id="state">
+<option>All India</option>
+<option>Maharashtra</option>
+<option>Delhi</option>
+<option>Karnataka</option>
+<option>Gujarat</option>
+<option>Rajasthan</option>
+<option>Tamil Nadu</option>
+<option>Uttar Pradesh</option>
+<option>West Bengal</option>
+<option>Telangana</option>
+<option>Kerala</option>
+<option>Punjab</option>
+<option>Madhya Pradesh</option>
+<option>Haryana</option>
+<option>Uttarakhand</option>
+<option>Odisha</option>
+<option>Andhra Pradesh</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="findColleges()">🔍 Find My Colleges</button>
+<p id="message"></p>
+</div>
+
+<div id="resultsSection" style="display:none">
+
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>Suggestions Found
+</div>
+<div class="stat">
+<strong id="matched">0</strong>Demo Marks Matches
+</div>
+<div class="stat">
+<strong id="myMarks">0%</strong>Your Marks
+</div>
+</div>
+
+<div class="panel">
+<h2 id="heading">College Results</h2>
+<p id="studentInfo"></p>
+<p class="note">
+These are college discovery suggestions, not verified
+course availability or admission offers. Check the selected
+course, eligibility, entrance exams, category rules and
+current cutoff on the institution's official website.
+</p>
+</div>
+
+<div class="results" id="output"></div>
+</div>
+
+</div>
+
+<footer>
+<h3>CareerGuide AI</h3>
+<p>Explore Courses | Discover Colleges | Build Your Future</p>
+</footer>
+
+<script>
+
+// =====================================
+// 12 CAREER FIELDS AND 100+ COURSES
+// =====================================
+
+const courseData = {
+
+"Medical & Healthcare":[
+"MBBS","BDS","BAMS","BHMS","BUMS",
+"BNYS","B.Sc Nursing","GNM Nursing",
+"B.Pharm","D.Pharm","Pharm D",
+"BPT Physiotherapy","BOT Occupational Therapy",
+"B.Sc Biotechnology","B.Sc Microbiology",
+"B.Sc Medical Laboratory Technology",
+"B.Sc Radiology","B.Sc Optometry",
+"B.Sc Nutrition","B.V.Sc Veterinary Science"
+],
+
+"Engineering & Technology":[
+"B.Tech Computer Science",
+"B.Tech Information Technology",
+"B.Tech Mechanical Engineering",
+"B.Tech Civil Engineering",
+"B.Tech Electrical Engineering",
+"B.Tech Electronics Engineering",
+"B.Tech Chemical Engineering",
+"B.Tech Artificial Intelligence",
+"B.Tech Data Science",
+"B.Tech Robotics",
+"B.Tech Aerospace",
+"B.Tech Automobile Engineering",
+"B.Tech Biomedical Engineering",
+"B.Tech Agricultural Engineering",
+"B.Tech Cyber Security"
+],
+
+"Design & Creative Arts":[
+"B.Des Fashion Design",
+"B.Des Interior Design",
+"B.Des Graphic Design",
+"B.Des Product Design",
+"B.Des Communication Design",
+"B.Des UI UX Design",
+"BFA Painting",
+"BFA Applied Arts",
+"BFA Sculpture",
+"B.Sc Animation",
+"B.Sc Multimedia",
+"B.Des Textile Design",
+"B.Des Jewellery Design",
+"B.Des Industrial Design",
+"Bachelor of Photography"
+],
+
+"Hotel & Hospitality Management":[
+"BHM Hotel Management",
+"B.Sc Hospitality Studies",
+"B.Sc Hotel Administration",
+"Bachelor of Culinary Arts",
+"Bachelor of Bakery and Confectionery",
+"Bachelor of Tourism Management",
+"BBA Hospitality Management",
+"Bachelor of Event Management",
+"Bachelor of Travel Management",
+"Bachelor of Food Production"
+],
+
+"Business & Commerce":[
+"B.Com",
+"B.Com Accounting and Finance",
+"B.Com Banking and Insurance",
+"B.Com Financial Markets",
+"BBA",
+"BBA Finance",
+"BBA Marketing",
+"BBA Human Resources",
+"BBA International Business",
+"BBA Business Analytics",
+"BBA Digital Marketing",
+"BBA Banking",
+"BBA Logistics",
+"BBA Entrepreneurship",
+"BA Economics"
+],
+
+"Law & Legal Studies":[
+"BA LLB",
+"BBA LLB",
+"B.Com LLB",
+"LLB",
+"Bachelor of Legal Studies",
+"B.A. Political Science",
+"B.A. Criminology",
+"B.A. Public Administration"
+],
+
+"Media & Communication":[
+"BA Journalism",
+"BA Mass Communication",
+"Bachelor of Journalism",
+"B.Sc Film Making",
+"Bachelor of Advertising",
+"BA Digital Media",
+"Bachelor of Public Relations",
+"Bachelor of Broadcasting",
+"Bachelor of Photography",
+"Bachelor of Content Creation"
+],
+
+"Aviation & Defence":[
+"B.Sc Aviation",
+"BBA Aviation Management",
+"B.Sc Aircraft Maintenance",
+"B.Sc Aeronautics",
+"Commercial Pilot Training",
+"Aircraft Maintenance Engineering",
+"B.Sc Nautical Science",
+"B.Tech Marine Engineering",
+"NDA",
+"Merchant Navy"
+],
+
+"Agriculture & Environment":[
+"B.Sc Agriculture",
+"B.Sc Horticulture",
+"B.Sc Forestry",
+"B.Sc Food Technology",
+"B.Sc Environmental Science",
+"B.Sc Agribusiness",
+"B.Tech Agricultural Engineering",
+"B.Sc Sericulture",
+"B.Sc Fisheries",
+"B.Sc Soil Science"
+],
+
+"Education & Social Sciences":[
+"BA Psychology",
+"BA Sociology",
+"BA History",
+"BA Geography",
+"BA Political Science",
+"BA English",
+"BA Education",
+"BA Social Work",
+"BA Philosophy",
+"BA Public Administration"
+],
+
+"IT & Computer Applications":[
+"BCA",
+"B.Sc Computer Science",
+"B.Sc Data Science",
+"B.Sc Information Technology",
+"B.Sc Artificial Intelligence",
+"B.Sc Cyber Security",
+"B.Sc Cloud Computing",
+"B.Sc Software Development",
+"B.Sc Networking",
+"B.Sc Computer Applications"
+],
+
+"Sports & Fitness":[
+"B.P.Ed",
+"B.Sc Sports Science",
+"Bachelor of Sports Management",
+"B.Sc Physical Education",
+"Bachelor of Fitness Management",
+"Bachelor of Yoga",
+"B.Sc Exercise Science",
+"Bachelor of Coaching",
+"Bachelor of Sports Nutrition",
+"Bachelor of Recreation Management"
+]
+
+};
+
+// =====================================
+// COLLEGE DIRECTORY
+// Discovery suggestions only.
+// Verify individual course availability.
+// =====================================
+
+const collegeData = {
+
+"Medical & Healthcare":[
+["AIIMS New Delhi","New Delhi","Delhi","https://www.aiims.edu/"],
+["Christian Medical College","Vellore","Tamil Nadu","https://www.cmch-vellore.edu/"],
+["JIPMER","Puducherry","Puducherry","https://jipmer.edu.in/"],
+["Kasturba Medical College","Manipal","Karnataka","https://www.manipal.edu/kmc-manipal.html"],
+["B.J. Government Medical College","Pune","Maharashtra","https://bjgmc.org/"],
+["Armed Forces Medical College","Pune","Maharashtra","https://afmc.nic.in/"],
+["King George's Medical University","Lucknow","Uttar Pradesh","https://www.kgmu.org/"],
+["BHU Institute of Medical Sciences","Varanasi","Uttar Pradesh","https://www.bhu.ac.in/"],
+["Grant Medical College","Mumbai","Maharashtra","https://www.gmcjjh.edu.in/"],
+["Maulana Azad Medical College","New Delhi","Delhi","https://mamc.delhi.gov.in/"]
+],
+
+"Engineering & Technology":[
+["IIT Bombay","Mumbai","Maharashtra","https://www.iitb.ac.in/"],
+["IIT Delhi","New Delhi","Delhi","https://home.iitd.ac.in/"],
+["IIT Madras","Chennai","Tamil Nadu","https://www.iitm.ac.in/"],
+["IIT Kanpur","Kanpur","Uttar Pradesh","https://www.iitk.ac.in/"],
+["IIT Kharagpur","Kharagpur","West Bengal","https://www.iitkgp.ac.in/"],
+["NIT Trichy","Tiruchirappalli","Tamil Nadu","https://www.nitt.edu/"],
+["NIT Warangal","Warangal","Telangana","https://www.nitw.ac.in/"],
+["COEP Technological University","Pune","Maharashtra","https://www.coeptech.ac.in/"],
+["VJTI","Mumbai","Maharashtra","https://vjti.ac.in/"],
+["BITS Pilani","Pilani","Rajasthan","https://www.bits-pilani.ac.in/"]
+],
+
+"Design & Creative Arts":[
+["NID Ahmedabad","Ahmedabad","Gujarat","https://www.nid.edu/"],
+["NIFT Delhi","New Delhi","Delhi","https://www.nift.ac.in/delhi/"],
+["NIFT Mumbai","Mumbai","Maharashtra","https://www.nift.ac.in/mumbai/"],
+["NIFT Bengaluru","Bengaluru","Karnataka","https://www.nift.ac.in/bengaluru/"],
+["NIFT Chennai","Chennai","Tamil Nadu","https://www.nift.ac.in/chennai/"],
+["MIT Institute of Design","Pune","Maharashtra","https://www.mitid.edu.in/"],
+["Srishti Manipal Institute","Bengaluru","Karnataka","https://srishtimanipalinstitute.in/"],
+["JJ School of Art","Mumbai","Maharashtra","https://www.sirjjschoolofart.in/"],
+["Symbiosis Institute of Design","Pune","Maharashtra","https://sid.edu.in/"],
+["UID","Gandhinagar","Gujarat","https://uid.edu.in/"]
+],
+
+"Hotel & Hospitality Management":[
+["IHM Mumbai","Mumbai","Maharashtra","https://www.ihmctan.edu/"],
+["IHM Pusa","New Delhi","Delhi","https://ihmpusa.net/"],
+["IHM Chennai","Chennai","Tamil Nadu","https://www.ihmchennai.org/"],
+["IHM Bengaluru","Bengaluru","Karnataka","https://www.ihmbangalore.ac.in/"],
+["IHM Kolkata","Kolkata","West Bengal","https://ihmkolkata.org/"],
+["IHM Hyderabad","Hyderabad","Telangana","https://ihmhyd.org/"],
+["IHM Lucknow","Lucknow","Uttar Pradesh","https://www.ihmlucknow.com/"],
+["IHM Goa","Porvorim","Goa","https://ihmgoa.gov.in/"],
+["WGSHA Manipal","Manipal","Karnataka","https://www.manipal.edu/wgsha.html"],
+["AISSMS College of HMCT","Pune","Maharashtra","https://aissmspoly.org.in/"]
+],
+
+"Business & Commerce":[
+["Shri Ram College of Commerce","Delhi","Delhi","https://www.srcc.edu/"],
+["Hindu College","Delhi","Delhi","https://hinducollege.ac.in/"],
+["Hansraj College","Delhi","Delhi","https://www.hansrajcollege.ac.in/"],
+["Narsee Monjee College","Mumbai","Maharashtra","https://nmcollege.in/"],
+["Symbiosis College of Arts and Commerce","Pune","Maharashtra","https://symbiosiscollege.edu.in/"],
+["Christ University","Bengaluru","Karnataka","https://christuniversity.in/"],
+["Loyola College","Chennai","Tamil Nadu","https://www.loyolacollege.edu/"],
+["Madras Christian College","Chennai","Tamil Nadu","https://mcc.edu.in/"],
+["Jai Hind College","Mumbai","Maharashtra","https://jaihindcollege.com/"],
+["BMCC","Pune","Maharashtra","https://bmcc.ac.in/"]
+],
+
+"Law & Legal Studies":[
+["NLSIU","Bengaluru","Karnataka","https://www.nls.ac.in/"],
+["NALSAR University","Hyderabad","Telangana","https://www.nalsar.ac.in/"],
+["NLU Delhi","New Delhi","Delhi","https://nludelhi.ac.in/"],
+["WBNUJS","Kolkata","West Bengal","https://www.nujs.edu/"],
+["GNLU","Gandhinagar","Gujarat","https://gnlu.ac.in/"],
+["NLIU","Bhopal","Madhya Pradesh","https://nliu.ac.in/"],
+["MNLU Mumbai","Mumbai","Maharashtra","https://mnlumumbai.edu.in/"],
+["ILS Law College","Pune","Maharashtra","https://ilslaw.edu/"],
+["Symbiosis Law School","Pune","Maharashtra","https://www.symlaw.ac.in/"],
+["Faculty of Law, Delhi University","Delhi","Delhi","https://lawfaculty.du.ac.in/"]
+],
+
+"Media & Communication":[
+["IIMC","New Delhi","Delhi","https://iimc.gov.in/"],
+["Xavier Institute of Communications","Mumbai","Maharashtra","https://www.xaviercomm.org/"],
+["Symbiosis Institute of Media and Communication","Pune","Maharashtra","https://www.simc.edu/"],
+["AJK Mass Communication Research Centre","Delhi","Delhi","https://jmi.ac.in/"],
+["Asian College of Journalism","Chennai","Tamil Nadu","https://www.asianmedia.org/"],
+["St. Xavier's College","Mumbai","Maharashtra","https://xaviers.edu/"],
+["Christ University","Bengaluru","Karnataka","https://christuniversity.in/"],
+["Loyola College","Chennai","Tamil Nadu","https://www.loyolacollege.edu/"],
+["MIT World Peace University","Pune","Maharashtra","https://mitwpu.edu.in/"],
+["University of Hyderabad","Hyderabad","Telangana","https://uohyd.ac.in/"]
+],
+
+"Aviation & Defence":[
+["Rajiv Gandhi Aviation Academy","Hyderabad","Telangana","https://www.rgaa.co.in/"],
+["IGRUA","Amethi","Uttar Pradesh","https://igrua.gov.in/"],
+["Bombay Flying Club","Mumbai","Maharashtra","https://www.bombayflyingclub.com/"],
+["Hindustan Institute of Technology and Science","Chennai","Tamil Nadu","https://hindustanuniv.ac.in/"],
+["Indian Maritime University","Chennai","Tamil Nadu","https://www.imu.edu.in/"],
+["Tolani Maritime Institute","Pune","Maharashtra","https://www.tolani.edu/tmi/"],
+["AMET University","Chennai","Tamil Nadu","https://www.ametuniv.ac.in/"],
+["Indian Naval Academy","Ezhimala","Kerala","https://www.joinindiannavy.gov.in/"],
+["National Defence Academy","Pune","Maharashtra","https://nda.nic.in/"],
+["Indian Air Force","All India","All India","https://careerindianairforce.cdac.in/"]
+],
+
+"Agriculture & Environment":[
+["ICAR-IARI","New Delhi","Delhi","https://www.iari.res.in/"],
+["GB Pant University","Pantnagar","Uttarakhand","https://www.gbpuat.ac.in/"],
+["Punjab Agricultural University","Ludhiana","Punjab","https://pau.edu/"],
+["Anand Agricultural University","Anand","Gujarat","https://www.aau.in/"],
+["Tamil Nadu Agricultural University","Coimbatore","Tamil Nadu","https://tnau.ac.in/"],
+["Mahatma Phule Krishi Vidyapeeth","Rahuri","Maharashtra","https://mpkv.ac.in/"],
+["Dr. PDKV","Akola","Maharashtra","https://www.pdkv.ac.in/"],
+["University of Agricultural Sciences","Bengaluru","Karnataka","https://uasbangalore.edu.in/"],
+["Kerala Agricultural University","Thrissur","Kerala","https://kau.in/"],
+["Banaras Hindu University","Varanasi","Uttar Pradesh","https://www.bhu.ac.in/"]
+],
+
+"Education & Social Sciences":[
+["Delhi University","Delhi","Delhi","https://www.du.ac.in/"],
+["Fergusson College","Pune","Maharashtra","https://fergusson.edu/"],
+["Loyola College","Chennai","Tamil Nadu","https://www.loyolacollege.edu/"],
+["St. Xavier's College","Mumbai","Maharashtra","https://xaviers.edu/"],
+["Lady Shri Ram College","Delhi","Delhi","https://lsr.edu.in/"],
+["Miranda House","Delhi","Delhi","https://www.mirandahouse.ac.in/"],
+["TISS","Mumbai","Maharashtra","https://www.tiss.ac.in/"],
+["Banaras Hindu University","Varanasi","Uttar Pradesh","https://www.bhu.ac.in/"],
+["Christ University","Bengaluru","Karnataka","https://christuniversity.in/"],
+["Presidency University","Kolkata","West Bengal","https://www.presiuniv.ac.in/"]
+],
+
+"IT & Computer Applications":[
+["IIT Bombay","Mumbai","Maharashtra","https://www.iitb.ac.in/"],
+["Christ University","Bengaluru","Karnataka","https://christuniversity.in/"],
+["Symbiosis Institute of Computer Studies","Pune","Maharashtra","https://www.sicsr.ac.in/"],
+["Fergusson College","Pune","Maharashtra","https://fergusson.edu/"],
+["St. Xavier's College","Mumbai","Maharashtra","https://xaviers.edu/"],
+["Loyola College","Chennai","Tamil Nadu","https://www.loyolacollege.edu/"],
+["University of Hyderabad","Hyderabad","Telangana","https://uohyd.ac.in/"],
+["Delhi University","Delhi","Delhi","https://www.du.ac.in/"],
+["VIT","Vellore","Tamil Nadu","https://vit.ac.in/"],
+["MIT World Peace University","Pune","Maharashtra","https://mitwpu.edu.in/"]
+],
+
+"Sports & Fitness":[
+["LNIPE","Gwalior","Madhya Pradesh","https://www.lnipe.edu.in/"],
+["Lakshmibai National College of Physical Education","Thiruvananthapuram","Kerala","https://www.lncpe.gov.in/"],
+["Indira Gandhi Institute of Physical Education","Delhi","Delhi","https://igipess.du.ac.in/"],
+["Tamil Nadu Physical Education University","Chennai","Tamil Nadu","https://www.tnpesu.org/"],
+["Amity University","Noida","Uttar Pradesh","https://www.amity.edu/"],
+["Lovely Professional University","Phagwara","Punjab","https://www.lpu.in/"],
+["Punjabi University","Patiala","Punjab","https://www.punjabiuniversity.ac.in/"],
+["University of Calicut","Malappuram","Kerala","https://uoc.ac.in/"],
+["Devi Ahilya University","Indore","Madhya Pradesh","https://www.dauniv.ac.in/"],
+["Banaras Hindu University","Varanasi","Uttar Pradesh","https://www.bhu.ac.in/"]
+]
+
+};
+
+// =====================================
+// LOAD CAREER FIELDS
+// =====================================
+
+const fieldSelect = document.getElementById("field");
+
+Object.keys(courseData).forEach(field => {
+ const option = document.createElement("option");
+ option.value = field;
+ option.textContent = field;
+ fieldSelect.appendChild(option);
+});
+
+// =====================================
+// LOAD COURSES
+// =====================================
+
+function loadCourses(){
+
+ const field = fieldSelect.value;
+ const select = document.getElementById("course");
+
+ select.innerHTML = '<option value="">Select Course</option>';
+
+ if(!courseData[field]) return;
+
+ courseData[field].forEach(course=>{
+  const option = document.createElement("option");
+  option.value = course;
+  option.textContent = course;
+  select.appendChild(option);
+ });
+
+}
+
+// =====================================
+// STREAM ELIGIBILITY GUIDANCE
+// =====================================
+
+const streamRules = {
+
+ "Medical & Healthcare":"Science",
+ "Engineering & Technology":"Science",
+ "Design & Creative Arts":"Any Stream",
+ "Hotel & Hospitality Management":"Any Stream",
+ "Business & Commerce":"Any Stream",
+ "Law & Legal Studies":"Any Stream",
+ "Media & Communication":"Any Stream",
+ "Aviation & Defence":"Any Stream",
+ "Agriculture & Environment":"Science",
+ "Education & Social Sciences":"Any Stream",
+ "IT & Computer Applications":"Any Stream",
+ "Sports & Fitness":"Any Stream"
+
+};
+
+// =====================================
+// FIND COLLEGES
+// =====================================
+
+function findColleges(){
+
+ const name = document.getElementById("name").value.trim();
+ const marksValue = document.getElementById("marks").value;
+ const marks = Number(marksValue);
+ const stream = document.getElementById("stream").value;
+ const category = document.getElementById("category").value;
+ const field = fieldSelect.value;
+ const course = document.getElementById("course").value;
+ const state = document.getElementById("state").value;
+
+ const message = document.getElementById("message");
+ message.textContent = "";
+
+ if(!name || marksValue==="" || !stream || !field || !course){
+  message.textContent = "Please fill all required details.";
+  return;
+ }
+
+ if(!Number.isFinite(marks) || marks<0 || marks>100){
+  message.textContent = "Enter valid marks between 0 and 100.";
+  return;
+ }
+
+ if(stream==="Commerce" &&
+    ["Medical & Healthcare","Engineering & Technology",
+     "Agriculture & Environment"].includes(field)) {
+    message.textContent =
+    "This field normally requires Science subjects. Check exact course eligibility.";
+    return;
+ }
+
+ // Get colleges for selected career field
+ const colleges = collegeData[field] || [];
+
+ // Filter by selected state
+ const filtered = colleges.filter(college => {
+    return state === "All India" || college[2] === state;
+ });
+
+ if(filtered.length === 0) {
+    message.textContent =
+    "No college suggestions found in this state. Select All India.";
+    document.getElementById("resultsSection").style.display = "none";
+    return;
+ }
+
+ // Display results
+ const output = document.getElementById("output");
+ output.innerHTML = "";
+
+ filtered.forEach((college,index) => {
+
+    const demoMarks = 50 + (index % 5) * 5;
+    const matched = marks >= demoMarks;
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = (index+1) + ". " + college[0];
+
+    const location = document.createElement("p");
+    location.textContent =
+    "📍 " + college[1] + ", " + college[2];
+
+    const selectedCourse = document.createElement("p");
+    selectedCourse.textContent = "🎓 Course: " + course;
+
+    const selectedField = document.createElement("p");
+    selectedField.textContent = "Career Field: " + field;
+
+    const eligibility = document.createElement("p");
+    eligibility.textContent =
+    "Demo marks reference: " + demoMarks + "%";
+
+    const status = document.createElement("span");
+    status.className = matched ? "status" : "status other";
+
+    status.textContent = matched
+    ? "Basic Marks Match"
+    : "Check Other Admission Options";
+
+    const link = document.createElement("a");
+    link.href = college[3];
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Visit Official Website ↗";
+
+    card.append(
+        title,
+        location,
+        selectedCourse,
+        selectedField,
+        eligibility,
+        status,
+        document.createElement("br"),
+        link
+    );
+
+    output.appendChild(card);
+ });
+
+ // Update dashboard
+ document.getElementById("resultsSection").style.display = "block";
+
+ document.getElementById("total").textContent =
+ filtered.length;
+
+ document.getElementById("matched").textContent =
+ filtered.filter((c,index) =>
+ marks >= 50 + (index % 5) * 5
+ ).length;
+
+ document.getElementById("myMarks").textContent =
+ marks + "%";
+
+ document.getElementById("heading").textContent =
+ "College Suggestions for " + course;
+
+ document.getElementById("studentInfo").textContent =
+ "Student: " + name +
+ " | Stream: " + stream +
+ " | Category: " + category +
+ " | Marks: " + marks + "%";
+
+ document.getElementById("resultsSection").scrollIntoView({
+    behavior: "smooth"
+ });
+
+}
+
+</script>
+
+</body>
+</html>
+    

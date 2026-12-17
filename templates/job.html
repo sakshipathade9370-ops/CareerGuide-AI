@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerGuide AI - Job Finder</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f4f5fb;
+    color: #222;
+}
+
+.container { max-width: 900px; margin: auto; }
+
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000015;
+}
+
+h1 { color: #303b85; text-align: center; }
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.skills-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.skills-box label {
+    margin: 0;
+    padding: 10px;
+    background: #f0f2ff;
+    border-radius: 6px;
+    font-weight: normal;
+}
+
+.skills-box input { width: auto; }
+
+button {
+    padding: 12px 20px;
+    margin-top: 20px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 7px;
+    background: #303b85;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover { background: #20295e; }
+
+#message {
+    margin: 20px 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.job-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.job-card h3 { color: #303b85; }
+
+.apply {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #303b85;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.note { color: #666; font-size: 13px; }
+
+@media(max-width:600px) {
+    body { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="form-box">
+
+<h1>CareerGuide AI</h1>
+<h2>Job & Internship Finder</h2>
+
+<label>Select Your Course</label>
+<select id="course" onchange="showSkills()">
+<option value="">Select Course</option>
+<option>BSc Data Science</option>
+<option>BSc Computer Science</option>
+<option>BCA</option>
+<option>BTech Computer Science</option>
+<option>MCA</option>
+<option>BSc IT</option>
+<option>BCom</option>
+<option>BBA</option>
+<option>BA</option>
+<option>BSc Mathematics</option>
+<option>BSc Statistics</option>
+<option>Diploma Computer Engineering</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Electronics Engineering</option>
+<option>Electrical Engineering</option>
+<option>Pharmacy</option>
+<option>Nursing</option>
+<option>Hotel Management</option>
+<option>Design</option>
+<option>Digital Marketing</option>
+</select>
+
+<label>Select Your Skills</label>
+<div id="skillOptions" class="skills-box">
+Select your course first.
+</div>
+
+<label>Opportunity Type</label>
+<select id="jobType">
+<option>All</option>
+<option>Internship</option>
+<option>Full Time</option>
+<option>Part Time</option>
+</select>
+
+<label>Payment Type</label>
+<select id="payment">
+<option>All</option>
+<option>Paid</option>
+<option>Unpaid</option>
+<option>Not Specified</option>
+</select>
+
+<label>Preferred Location</label>
+<select id="location">
+<option>Pune</option>
+<option>Mumbai</option>
+<option>Remote</option>
+<option>Delhi</option>
+<option>Bangalore</option>
+<option>India</option>
+</select>
+
+<button onclick="findJobs()">Search Opportunities</button>
+<button onclick="resetJobs()">Reset</button>
+
+<p class="note">
+Actual vacancy, stipend, payment and eligibility must be checked on the job portal.
+</p>
+</div>
+
+<div id="message"></div>
+<div id="results"></div>
+</div>
+
+<script>
+const courseSkills = {
+"BSc Data Science": ["Python", "SQL", "Excel", "Statistics", "Machine Learning", "Deep Learning", "Power BI", "Tableau", "Pandas", "NumPy", "Data Visualization"],
+"BSc Computer Science": ["C", "C++", "Java", "Python", "Data Structures", "DBMS", "SQL", "Operating Systems", "HTML", "CSS"],
+"BCA": ["C", "C++", "Java", "Python", "HTML", "CSS", "JavaScript", "SQL", "PHP", "Web Development"],
+"BTech Computer Science": ["Python", "Java", "C++", "DSA", "SQL", "AI", "Machine Learning", "Cloud Computing", "Cyber Security"],
+"MCA": ["Java", "Python", "SQL", "React", "Node.js", "Software Development", "Data Structures", "Cloud Computing"],
+"BSc IT": ["Java", "Python", "SQL", "Networking", "HTML", "CSS", "JavaScript", "Cyber Security", "Cloud Computing"],
+"BCom": ["Tally", "Excel", "Accounting", "GST", "Taxation", "Finance", "Financial Analysis"],
+"BBA": ["Marketing", "Management", "Excel", "Business Analytics", "Human Resources", "Sales", "Communication"],
+"BA": ["Communication", "Research", "Content Writing", "MS Office", "Public Relations", "Digital Marketing"],
+"BSc Mathematics": ["Mathematics", "Statistics", "Python", "R Programming", "Excel", "Data Analysis"],
+"BSc Statistics": ["Statistics", "R Programming", "Python", "SPSS", "Excel", "SQL", "Probability"],
+"Diploma Computer Engineering": ["C", "C++", "Java", "Python", "HTML", "CSS", "SQL", "Networking"],
+"Mechanical Engineering": ["AutoCAD", "SolidWorks", "CAD", "Manufacturing", "Mechanical Design", "Quality Control"],
+"Civil Engineering": ["AutoCAD", "STAAD Pro", "Revit", "Structural Design", "Surveying", "Construction Management"],
+"Electronics Engineering": ["C", "Embedded Systems", "Arduino", "MATLAB", "VLSI", "PCB Design", "IoT"],
+"Electrical Engineering": ["MATLAB", "PLC", "Power Systems", "Electrical Design", "Circuit Analysis"],
+"Pharmacy": ["Pharmacology", "Pharmaceutics", "Drug Safety", "Quality Control", "Research", "Documentation"],
+"Nursing": ["Patient Care", "First Aid", "Nursing", "Healthcare", "Patient Monitoring", "Communication"],
+"Hotel Management": ["Hospitality", "Customer Service", "Food Production", "Housekeeping", "Communication", "Event Management"],
+"Design": ["Graphic Design", "Figma", "Photoshop", "Illustrator", "UI Design", "UX Design", "Canva"],
+"Digital Marketing": ["SEO", "Social Media Marketing", "Content Writing", "Google Ads", "Email Marketing", "Analytics", "Canva"]
+};
+
+function showSkills() {
+    const course = document.getElementById("course").value;
+    const area = document.getElementById("skillOptions");
+
+    area.innerHTML = "";
+
+    if (!course) {
+        area.textContent = "Select your course first.";
+        return;
+    }
+
+    courseSkills[course].forEach(skill => {
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.value = skill;
+        checkbox.name = "courseSkill";
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(" " + skill));
+        area.appendChild(label);
+    });
+}
+
+function findJobs() {
+    const course = document.getElementById("course").value;
+    const type = document.getElementById("jobType").value;
+    const payment = document.getElementById("payment").value;
+    const location = document.getElementById("location").value;
+
+    const results = document.getElementById("results");
+    const message = document.getElementById("message");
+
+    const selectedSkills = [
+        ...document.querySelectorAll('input[name="courseSkill"]:checked')
+    ].map(item => item.value);
+
+    results.innerHTML = "";
+    message.textContent = "";
+
+    if (!course) {
+        message.textContent = "Please select your course.";
+        return;
+    }
+
+    if (selectedSkills.length === 0) {
+        message.textContent = "Please select at least one skill.";
+        return;
+    }
+
+    const linkedInQuery = encodeURIComponent(
+        course + " " + selectedSkills.join(" ") + " " +
+        location + " " + (type === "All" ? "" : type)
+    );
+
+    const indeedQuery = encodeURIComponent(
+        selectedSkills.join(" ") + " " + course + " " + location
+    );
+
+    const websites = [
+        {
+            name: "Internshala",
+            type: "Internship",
+            url: "https://internshala.com/internships/"
+        },
+        {
+            name: "LinkedIn Jobs",
+            type: "All",
+            url: "https://www.linkedin.com/jobs/search/?keywords=" + linkedInQuery
+        },
+        {
+            name: "Indeed",
+            type: "All",
+            url: "https://in.indeed.com/jobs?q=" + indeedQuery
+        },
+        {
+            name: "AICTE Internship Portal",
+            type: "Internship",
+            url: "https://internship.aicte-india.org/"
+        },
+        {
+            name: "National Career Service",
+            type: "All",
+            url: "https://www.ncs.gov.in/"
+        }
+    ];
+
+    let count = 0;
+
+    websites.forEach(site => {
+        if (type !== "All" && site.type !== "All" && site.type !== type) {
+            return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "job-card";
+
+        card.innerHTML = `
+            <h3>${site.name}</h3>
+            <p><b>Course:</b> ${course}</p>
+            <p><b>Skills:</b> ${selectedSkills.join(", ")}</p>
+            <p><b>Opportunity Type:</b> ${type}</p>
+            <p><b>Payment Preference:</b> ${payment}</p>
+            <p><b>Stipend:</b> Not specified - check vacancy</p>
+            <p><b>Location:</b> ${location}</p>
+            <p class="note">Verify the actual vacancy, payment and eligibility.</p>
+            <a class="apply" href="${site.url}" target="_blank" rel="noopener noreferrer">
+                Search & Apply
+            </a>
+        `;
+
+        results.appendChild(card);
+        count++;
+    });
+
+    message.textContent = count + " opportunity search websites found.";
+}
+
+function resetJobs() {
+    document.getElementById("course").selectedIndex = 0;
+    document.getElementById("jobType").selectedIndex = 0;
+    document.getElementById("payment").selectedIndex = 0;
+    document.getElementById("location").selectedIndex = 0;
+
+    document.getElementById("skillOptions").textContent = "Select your course first.";
+    document.getElementById("results").innerHTML = "";
+    document.getElementById("message").textContent = "";
+}
+</script>
+</body>
+</html>
